@@ -19,12 +19,25 @@
 [data-theme=dark] .metric:nth-child(1){--accent:#8caeff}[data-theme=dark] .metric:nth-child(2){--accent:#ff9aa7}[data-theme=dark] .metric:nth-child(3){--accent:#f4bd77}[data-theme=dark] .metric:nth-child(4){--accent:#79dcab}
 
 [hidden]{display:none!important}.gate-shell{min-height:100dvh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 20% 10%,#4b80e51b,transparent 42%),radial-gradient(ellipse at 80% 85%,#8b63d516,transparent 42%),var(--bg)}.gate-card{width:min(100%,405px);padding:27px;background:var(--surface);border:1px solid var(--line);border-radius:19px;box-shadow:0 20px 80px #18346716}.gate-intro{margin:30px 0 22px}.gate-lock{display:grid;place-items:center;background:var(--blue-soft);color:var(--blue);width:38px;height:38px;border-radius:11px;font-weight:800;font-size:23px;margin-bottom:12px}.gate-intro h1{font-size:28px;letter-spacing:-1px;margin:0}.gate-intro p{color:var(--muted);margin:5px 0 0}.gate-card label{display:block;font-size:12px;font-weight:650;margin-bottom:7px}.gate-input{display:flex;border:1px solid var(--line);border-radius:9px;background:var(--hover);overflow:hidden}.gate-input input{width:100%;min-width:0;background:none;border:0;padding:12px;outline:none}.gate-input:focus-within{border-color:var(--blue)}.gate-input button{border:0;background:none;color:var(--blue);padding:0 12px;font-size:12px;font-weight:650}.gate-card button[type=submit]{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:12px;padding:12px 14px;border:none;background:#2359ca;color:#fff;border-radius:9px;font-weight:650}.gate-card button[type=submit]:disabled{opacity:.6}.gate-card button[type=submit]:hover{background:#1949aa}#unlockMessage{color:var(--red);font-size:12px;margin:10px 0 0;min-height:17px}.gate-footer{border-top:1px solid var(--line);padding-top:15px;margin-top:16px;color:var(--muted);font-size:11px}.lockbtn{height:36px;padding:0 10px;border:1px solid var(--line);background:var(--surface);border-radius:9px;font-size:12px;font-weight:650}.lockbtn:hover{background:var(--hover)}
+
+/* Compact, clickable overview: numbers and short labels only. */
+main.wrap{padding-top:12px!important}
+.heading{margin-bottom:9px;align-items:center}
+.heading h1{font-size:21px;letter-spacing:-.5px}
+.heading .demo{border:0;padding:0;font-size:11px}
+.overview{gap:8px;margin-bottom:12px}
+.metric{min-height:49px;padding:8px 12px;display:flex;align-items:center;gap:10px;border-radius:9px;border-top:1px solid var(--line);border-left:3px solid var(--accent)}
+.metric strong{margin:0;font-size:24px;line-height:1;font-variant-numeric:tabular-nums;min-width:29px}
+.metric .label{display:block;line-height:1.25;font-size:12px;font-weight:600;color:var(--text)}
+.metric .arrow{margin-left:auto;font-size:15px}
+.metric:hover,.metric.active{border-color:var(--accent);transform:none}
+@media(max-width:500px){.metric{padding:8px 9px;gap:6px;min-height:46px}.metric strong{font-size:21px;min-width:25px}.metric .label{font-size:11px}.heading h1{font-size:20px}}
 </style>
 </head>
 <body><section id="gate" class="gate-shell" aria-labelledby="gate-title"><div class="gate-card"><div class="brand"><span class="mark" aria-hidden="true">∑</span><div><b>Animathics Academy</b><small>Perwalian akademik</small></div></div><div class="gate-intro"><span class="gate-lock" aria-hidden="true">⌑</span><h1 id="gate-title">Perwalian</h1><p>Akses dashboard dosen wali.</p></div><form id="unlockForm" method="post" autocomplete="on"><input type="hidden" name="username" value="dosen-perwalian" autocomplete="username"><label for="accessCode">Kode akses</label><div class="gate-input"><input id="accessCode" name="password" type="password" autocomplete="current-password" spellcheck="false" autocapitalize="none" placeholder="Masukkan kode akses" required><button type="button" id="toggleCode" aria-label="Tampilkan kode">Lihat</button></div><button type="submit" id="unlockButton">Buka dashboard <span aria-hidden="true">›</span></button><p id="unlockMessage" role="status"></p></form><div class="gate-footer">Data terenkripsi · Akses khusus dosen</div></div></section>
 <header hidden id="appHeader"><div class="wrap"><div class="brand"><span class="mark" aria-hidden="true">∑</span><div><b>Animathics Academy</b><small>Perwalian akademik</small></div></div><div class="right"><button class="lockbtn" id="lockApp" title="Kunci dashboard">Kunci</button><span class="badge good">PRIVAT</span><button class="iconbtn" id="theme" title="Ganti tema" aria-label="Ganti tema">☾</button></div></div></header>
 <main class="wrap" hidden id="appMain">
-<div class="heading"><div><h1>Perwalian</h1><p>Ringkasan progres studi dan rencana pengambilan mata kuliah</p></div><div class="demo">Snapshot Notion · 27 Desember 2026</div></div>
+<div class="heading"><h1>Perwalian</h1><div class="demo" title="Snapshot Notion · 27 Desember 2026">27 Des 2026</div></div>
 <section class="overview" id="overview" aria-label="Ringkasan"></section>
 <div class="layout">
 <section class="panel">
@@ -69,7 +82,7 @@ const pct=n=>Math.min(100,Math.round(n/TARGET*100));
 const badge=(text,cls="neutral")=>'<span class="badge '+cls+'">'+esc(text)+'</span>';
 const badgeStatus=(s,m)=>m.debts.length?badge(m.debts.length+" tanggungan","bad"):badge("Tanpa tunggakan","good");
 function selectStatus(v){state.status=v;$("status").value=v;render();}
-function metric(label,value,sub,key){return '<button class="metric '+(state.status===key?"active":"")+'" data-metric="'+key+'"><span class="label">'+label+' <span class="arrow">›</span></span><strong>'+value+'</strong><small>'+sub+'</small></button>'}
+function metric(label,value,sub,key){return '<button class="metric '+(state.status===key?"active":"")+'" data-metric="'+key+'" title="'+esc(sub)+'" aria-label="'+esc(label+" "+value+" · "+sub)+'"><strong>'+value+'</strong><span class="label">'+esc(label)+'</span><span class="arrow" aria-hidden="true">›</span></button>'}
 function renderOverview(){
  const d=students.filter(s=>computed[s.id].debts.length),p=students.filter(s=>computed[s.id].own<OWN_TARGET&&s.semester>=5);
  $("overview").innerHTML=metric("Mahasiswa",students.length,"Semua angkatan","")+metric("Perlu perhatian",d.length,"Tanggungan semester sebelumnya","debt")+metric("Pilihan sendiri kurang",p.length,"Konsorsium sendiri, semester ≥ 5","choice")+metric("Tanpa tunggakan",students.length-d.length,"Tidak ada tanggungan wajib","clear");
