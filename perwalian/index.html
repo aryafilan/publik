@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Perwalian � Animathics Academy</title>
+<title>Perwalian · Animathics Academy</title>
 <style>
 :root{color-scheme:light;--bg:#f0f4fa;--surface:#fff;--text:#17253e;--muted:#64748b;--line:#e4eaf2;--hover:#f5f8fc;--blue:#2359ca;--blue-soft:#eaf0ff;--green:#087950;--green-soft:#e5f7ef;--orange:#a95a0a;--orange-soft:#fff3db;--red:#bf3a4b;--red-soft:#ffebee;--shadow:0 8px 32px #21345509;--radius:14px}
 [data-theme=dark]{color-scheme:dark;--bg:#101216;--surface:#191c22;--text:#e7eaf0;--muted:#99a3b4;--line:#2a303b;--hover:#222730;--blue:#8aaaff;--blue-soft:#243454;--green:#79dcab;--green-soft:#17382b;--orange:#f4bd77;--orange-soft:#3a2c1c;--red:#fa91a0;--red-soft:#3d242d;--shadow:0 8px 32px #0002}
@@ -12,22 +12,22 @@
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="brand"><span class="mark" aria-hidden="true">�</span><div><b>Animathics Academy</b><small>Perwalian akademik</small></div></div><div class="right"><span class="badge neutral">DEMO</span><button class="iconbtn" id="theme" title="Ganti tema" aria-label="Ganti tema">?</button></div></div></header>
+<header><div class="wrap"><div class="brand"><span class="mark" aria-hidden="true">∑</span><div><b>Animathics Academy</b><small>Perwalian akademik</small></div></div><div class="right"><span class="badge neutral">DEMO</span><button class="iconbtn" id="theme" title="Ganti tema" aria-label="Ganti tema">☾</button></div></div></header>
 <main class="wrap">
 <div class="heading"><div><h1>Perwalian</h1><p>Ringkasan progres studi dan rencana pengambilan mata kuliah</p></div><div class="demo">Data simulasi, bukan rekam akademik mahasiswa asli.</div></div>
 <section class="overview" id="overview" aria-label="Ringkasan"></section>
 <div class="layout">
 <section class="panel">
-<div class="panel-head"><div><h2>Mahasiswa</h2><span class="sub" id="count"></span></div><div class="seg" role="group" aria-label="Tampilan"><button id="gridBtn" title="Kartu" aria-label="Kartu">?</button><button id="listBtn" title="Daftar" aria-label="Daftar">�</button></div></div>
-<div class="filters"><label class="search"><span aria-hidden="true">?</span><input id="search" type="search" placeholder="Cari mahasiswa..." aria-label="Cari mahasiswa"></label>
+<div class="panel-head"><div><h2>Mahasiswa</h2><span class="sub" id="count"></span></div><div class="seg" role="group" aria-label="Tampilan"><button id="gridBtn" title="Kartu" aria-label="Kartu">▦</button><button id="listBtn" title="Daftar" aria-label="Daftar">≡</button></div></div>
+<div class="filters"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Cari mahasiswa..." aria-label="Cari mahasiswa"></label>
 <select class="control" id="year" aria-label="Angkatan"><option value="">Angkatan</option></select><select class="control" id="group" aria-label="Konsorsium"><option value="">Konsorsium</option></select><select class="control" id="status" aria-label="Status"><option value="">Semua status</option><option value="debt">Ada tunggakan</option><option value="choice">Pilihan kurang</option><option value="clear">Tanpa tunggakan</option></select><button class="control" id="reset" title="Reset filter">Reset</button></div>
 <div id="students"></div><div class="footer"><span id="filterInfo"></span><span>Klik mahasiswa untuk detail</span></div>
 </section>
 <aside class="side"><section class="panel side-section"><h2 class="side-title">Angkatan</h2><div id="cohortBars"></div></section><section class="panel side-section"><h2 class="side-title">Konsorsium</h2><div id="groupBars"></div></section><section class="panel side-section"><h2 class="side-title">Panduan</h2><p class="side-note">Pilih mahasiswa untuk melihat mata kuliah pilihan, tanggungan semester lalu, KRS, rencana, dan transkrip unik. Klik mata kuliah untuk melihat riwayat pengambilannya.</p></section></aside>
 </div>
 </main>
-<dialog id="profile" class="backdrop" aria-labelledby="profileName"><div class="dialog-top"><div><h2 id="profileName"></h2><div class="sub" id="profileMeta"></div></div><button class="iconbtn" id="closeProfile" aria-label="Tutup profil">x</button></div><div class="detail"><div id="summary"></div><div class="tabs" id="tabs" role="tablist"></div><div id="tabContent" role="tabpanel"></div></div></dialog>
-<dialog id="course" class="course-dialog" aria-labelledby="courseName"><div class="dialog-top"><h2 id="courseName"></h2><button class="iconbtn" id="closeCourse" aria-label="Tutup detail MK">x</button></div><div class="detail" id="courseContent"></div></dialog>
+<dialog id="profile" class="backdrop" aria-labelledby="profileName"><div class="dialog-top"><div><h2 id="profileName"></h2><div class="sub" id="profileMeta"></div></div><button class="iconbtn" id="closeProfile" aria-label="Tutup profil">×</button></div><div class="detail"><div id="summary"></div><div class="tabs" id="tabs" role="tablist"></div><div id="tabContent" role="tabpanel"></div></div></dialog>
+<dialog id="course" class="course-dialog" aria-labelledby="courseName"><div class="dialog-top"><h2 id="courseName"></h2><button class="iconbtn" id="closeCourse" aria-label="Tutup detail MK">×</button></div><div class="detail" id="courseContent"></div></dialog>
 <script>
 "use strict";
 // All records below are fictional examples. No source data from SIAKAD or Notion.
@@ -88,10 +88,10 @@ const pct=n=>Math.min(100,Math.round(n/TARGET*100));
 const badge=(text,cls="neutral")=>'<span class="badge '+cls+'">'+esc(text)+'</span>';
 const badgeStatus=(s,m)=>m.debts.length?badge(m.debts.length+" tanggungan","bad"):badge("Tanpa tunggakan","good");
 function selectStatus(v){state.status=v;$("status").value=v;render();}
-function metric(label,value,sub,key){return '<button class="metric '+(state.status===key?"active":"")+'" data-metric="'+key+'"><span class="label">'+label+' <span class="arrow">></span></span><strong>'+value+'</strong><small>'+sub+'</small></button>'}
+function metric(label,value,sub,key){return '<button class="metric '+(state.status===key?"active":"")+'" data-metric="'+key+'"><span class="label">'+label+' <span class="arrow">›</span></span><strong>'+value+'</strong><small>'+sub+'</small></button>'}
 function renderOverview(){
  const d=students.filter(s=>computed[s.id].debts.length),p=students.filter(s=>computed[s.id].own<OWN_TARGET&&s.semester>=5);
- $("overview").innerHTML=metric("Mahasiswa",students.length,"Semua angkatan","")+metric("Perlu perhatian",d.length,"Ada MK semester sebelumnya","debt")+metric("Pilihan belum cukup",p.length,"Konsorsium sendiri, semester � 5","choice")+metric("Tanpa tunggakan",students.length-d.length,"Tidak ada tanggungan wajib","clear");
+ $("overview").innerHTML=metric("Mahasiswa",students.length,"Semua angkatan","")+metric("Perlu perhatian",d.length,"Ada MK semester sebelumnya","debt")+metric("Pilihan belum cukup",p.length,"Konsorsium sendiri, semester ≥ 5","choice")+metric("Tanpa tunggakan",students.length-d.length,"Tidak ada tanggungan wajib","clear");
  $("overview").querySelectorAll("button").forEach(b=>b.onclick=()=>{state.year="";state.group="";state.q="";$("year").value="";$("group").value="";$("search").value="";selectStatus(b.dataset.metric)});
 }
 function bars(container,values,key){$(container).innerHTML=values.map(v=>{const n=students.filter(s=>String(s[key])===String(v)).length;return '<button class="barrow" data-v="'+esc(v)+'"><span>'+esc(v)+'</span><small>'+n+' mahasiswa</small><span class="progress"><span style="width:'+n/students.length*100+'%"></span></span></button>'}).join("");$(container).querySelectorAll("button").forEach(b=>b.onclick=()=>{state[key]=state[key]===b.dataset.v?"":b.dataset.v;$(key).value=state[key];render()})}
@@ -101,7 +101,7 @@ function render(){
  $("count").textContent=filtered.length+" mahasiswa";$("filterInfo").textContent=filtered.length+" dari "+students.length+" mahasiswa demo";
  $("gridBtn").classList.toggle("active",state.view==="grid");$("listBtn").classList.toggle("active",state.view==="list");$("gridBtn").setAttribute("aria-pressed",String(state.view==="grid"));$("listBtn").setAttribute("aria-pressed",String(state.view==="list"));
  if(!filtered.length){$("students").innerHTML='<div class="empty">Tidak ada mahasiswa yang cocok.<br><button class="control" id="emptyReset">Hapus filter</button></div>';$("emptyReset").onclick=reset;return}
- if(state.view==="grid")$("students").innerHTML='<div class="grid">'+filtered.map(s=>{const m=computed[s.id];return '<button class="student" data-student="'+s.id+'"><div class="student-name"><strong>'+esc(s.name)+'</strong><span class="muted">></span></div><div class="sub">'+esc(s.group)+' � '+s.year+' � '+s.semester+'</div><div class="progress"><span style="width:'+pct(m.sks)+'%"></span></div><div class="row"><b>'+m.sks+' / '+TARGET+' SKS</b><span>'+pct(m.sks)+'%</span></div><div class="chips">'+badgeStatus(s,m)+badge("Pilihan "+m.own+" / "+OWN_TARGET+" SKS")+'</div></button>'}).join("")+'</div>';
+ if(state.view==="grid")$("students").innerHTML='<div class="grid">'+filtered.map(s=>{const m=computed[s.id];return '<button class="student" data-student="'+s.id+'"><div class="student-name"><strong>'+esc(s.name)+'</strong><span class="muted">›</span></div><div class="sub">'+esc(s.group)+' · '+s.year+' · '+s.semester+'</div><div class="progress"><span style="width:'+pct(m.sks)+'%"></span></div><div class="row"><b>'+m.sks+' / '+TARGET+' SKS</b><span>'+pct(m.sks)+'%</span></div><div class="chips">'+badgeStatus(s,m)+badge("Pilihan "+m.own+" / "+OWN_TARGET+" SKS")+'</div></button>'}).join("")+'</div>';
  else $("students").innerHTML='<div class="table-wrap"><table><thead><tr><th>Mahasiswa</th><th>Konsorsium</th><th>Angk.</th><th>Sem.</th><th>Lulus</th><th>Pilihan sendiri</th><th>Tanggungan</th></tr></thead><tbody>'+filtered.map(s=>{const m=computed[s.id];return '<tr><td><button class="plainbtn" data-student="'+s.id+'">'+esc(s.name)+'</button></td><td>'+esc(s.group)+'</td><td>'+s.year+'</td><td>'+s.semester+'</td><td>'+m.sks+' / '+TARGET+'</td><td>'+m.own+' / '+OWN_TARGET+' SKS</td><td>'+badgeStatus(s,m)+'</td></tr>'}).join("")+'</tbody></table></div>';
  $("students").querySelectorAll("[data-student]").forEach(b=>b.onclick=()=>openStudent(b.dataset.student));
 }
@@ -111,18 +111,18 @@ const courseButton=c=>'<button class="plainbtn" data-course="'+c.id+'">'+esc(c.n
 const statusBadge=r=>r.status==="KRS berjalan"?badge("KRS berjalan"):passing(r.grade)?badge("Lulus","good"):badge("Belum lulus","bad");
 function table(head,rows){return rows.length?'<div class="table-wrap"><table><thead><tr>'+head.map(h=>'<th>'+esc(h)+'</th>').join("")+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>':'<p>Tidak ada mata kuliah.</p>'}
 const tabs=[["overview","Ringkasan"],["choices","MK pilihan"],["debts","Tanggungan"],["krs","KRS berjalan"],["plan","Rencana"],["transcript","Transkrip"]];
-function openStudent(id){state.student=students.find(s=>s.id===id);state.tab="overview";$("profileName").textContent=state.student.name;$("profileMeta").textContent=state.student.group+" � "+state.student.year+" � "+state.student.semester;renderProfile();$("profile").showModal();}
+function openStudent(id){state.student=students.find(s=>s.id===id);state.tab="overview";$("profileName").textContent=state.student.name;$("profileMeta").textContent=state.student.group+" · "+state.student.year+" · "+state.student.semester;renderProfile();$("profile").showModal();}
 function renderProfile(){
  const s=state.student,m=computed[s.id];if(!s)return;
  const dm=(label,n,key)=>'<button class="detailmetric" data-tab="'+key+'"><span>'+label+'</span><b>'+n+'</b></button>';
- $("summary").innerHTML='<section class="summary"><div class="summary-top"><div><div class="sub">SKS lulus</div><strong>'+m.sks+' / '+TARGET+'</strong></div>'+badgeStatus(s,m)+'</div><div class="progress"><span style="width:'+pct(m.sks)+'%"></span></div><div class="sub">'+pct(m.sks)+'% dari target simulasi � '+m.krs.reduce((a,r)=>a+r.c.sks,0)+' SKS berjalan</div><div class="detailmetrics">'+dm("Konsorsium sendiri",m.own+" / "+OWN_TARGET,"choices")+dm("Konsorsium lain",m.outside+" SKS","choices")+dm("Tanggungan",m.debts.length+" MK","debts")+dm("KRS berjalan",m.krs.length+" MK","krs")+'</div></section>';
+ $("summary").innerHTML='<section class="summary"><div class="summary-top"><div><div class="sub">SKS lulus</div><strong>'+m.sks+' / '+TARGET+'</strong></div>'+badgeStatus(s,m)+'</div><div class="progress"><span style="width:'+pct(m.sks)+'%"></span></div><div class="sub">'+pct(m.sks)+'% dari target simulasi · '+m.krs.reduce((a,r)=>a+r.c.sks,0)+' SKS berjalan</div><div class="detailmetrics">'+dm("Konsorsium sendiri",m.own+" / "+OWN_TARGET,"choices")+dm("Konsorsium lain",m.outside+" SKS","choices")+dm("Tanggungan",m.debts.length+" MK","debts")+dm("KRS berjalan",m.krs.length+" MK","krs")+'</div></section>';
  $("tabs").innerHTML=tabs.map(([key,label])=>'<button role="tab" aria-selected="'+(state.tab===key)+'" class="'+(state.tab===key?"active":"")+'" data-tab="'+key+'">'+label+'</button>').join("");
- const choices=(rs)=>table(["Mata kuliah","Konsorsium","SKS","Nilai","Status"],rs.map(r=>[courseButton(r.c),esc(r.c.group),r.c.sks,esc(r.grade||"-"),statusBadge(r)]));
- const debts=()=>table(["Mata kuliah","Sem.","SKS","Nilai","Status"],m.debts.map(d=>[courseButton(d.c),d.c.semester,d.c.sks,esc(d.r?.grade||"-"),badge(d.status,"bad")]));
+ const choices=(rs)=>table(["Mata kuliah","Konsorsium","SKS","Nilai","Status"],rs.map(r=>[courseButton(r.c),esc(r.c.group),r.c.sks,esc(r.grade||"—"),statusBadge(r)]));
+ const debts=()=>table(["Mata kuliah","Sem.","SKS","Nilai","Status"],m.debts.map(d=>[courseButton(d.c),d.c.semester,d.c.sks,esc(d.r?.grade||"—"),badge(d.status,"bad")]));
  const krs=()=>table(["Mata kuliah","SKS","Jenis"],m.krs.map(r=>[courseButton(r.c),r.c.sks,esc(r.c.kind)]));
  let html="";
  switch(state.tab){
- case "overview":html=section("MK pilihan � konsorsium sendiri",choices(m.selected.filter(r=>r.c.group===s.group)),badge(m.own+" SKS lulus"))+section("MK pilihan � konsorsium lain",choices(m.selected.filter(r=>r.c.group!==s.group)),badge(m.outside+" SKS lulus"))+section("Tanggungan semester sebelumnya",m.debts.length?debts():'<p>� Tidak ada tanggungan wajib dari semester sebelumnya.</p>')+section("KRS berjalan",krs());break;
+ case "overview":html=section("MK pilihan · konsorsium sendiri",choices(m.selected.filter(r=>r.c.group===s.group)),badge(m.own+" SKS lulus"))+section("MK pilihan · konsorsium lain",choices(m.selected.filter(r=>r.c.group!==s.group)),badge(m.outside+" SKS lulus"))+section("Tanggungan semester sebelumnya",m.debts.length?debts():'<p>✓ Tidak ada tanggungan wajib dari semester sebelumnya.</p>')+section("KRS berjalan",krs());break;
  case "choices":html=section("Konsorsium sendiri",choices(m.selected.filter(r=>r.c.group===s.group)),badge(m.own+" / "+OWN_TARGET+" SKS"))+section("Konsorsium lain",choices(m.selected.filter(r=>r.c.group!==s.group)),badge(m.outside+" SKS"))+'<div class="notice">Target simulasi: minimum '+OWN_TARGET+' SKS konsorsium sendiri, termasuk Kapita Selekta. Pilihan konsorsium lain tidak wajib, dapat diganti pilihan sendiri.</div>';break;
  case "debts":html=section("Belum lulus atau belum diambil",debts(),badge(m.debts.length+" MK",m.debts.length?"bad":"good"));break;
  case "krs":html=section("KRS berjalan",krs());break;
@@ -134,7 +134,7 @@ function renderProfile(){
  document.querySelectorAll("#profile [data-tab]").forEach(b=>b.onclick=()=>{state.tab=b.dataset.tab;renderProfile()});
  $("tabContent").querySelectorAll("[data-course]").forEach(b=>b.onclick=()=>openCourse(b.dataset.course));
 }
-function openCourse(id){const c=byId[id],s=state.student,rs=s.records.filter(r=>r.id===id);$("courseName").textContent=c.name;$("courseContent").innerHTML='<dl><dt>Identitas demo</dt><dd>'+esc(c.id)+'</dd><dt>SKS</dt><dd>'+c.sks+'</dd><dt>Jenis</dt><dd>'+esc(c.kind)+'</dd><dt>Konsorsium</dt><dd>'+esc(c.group||"Tidak berlaku")+'</dd><dt>Semester sebaran</dt><dd>'+c.semester+'</dd></dl><div style="margin-top:20px">'+section("Riwayat pengambilan",table(["Sem.","Kode demo","Nilai","Status"],rs.map(r=>[r.term,esc(r.code),esc(r.grade||"-"),statusBadge(r)])))+'</div>';$("course").showModal();}
+function openCourse(id){const c=byId[id],s=state.student,rs=s.records.filter(r=>r.id===id);$("courseName").textContent=c.name;$("courseContent").innerHTML='<dl><dt>Identitas demo</dt><dd>'+esc(c.id)+'</dd><dt>SKS</dt><dd>'+c.sks+'</dd><dt>Jenis</dt><dd>'+esc(c.kind)+'</dd><dt>Konsorsium</dt><dd>'+esc(c.group||"Tidak berlaku")+'</dd><dt>Semester sebaran</dt><dd>'+c.semester+'</dd></dl><div style="margin-top:20px">'+section("Riwayat pengambilan",table(["Sem.","Kode demo","Nilai","Status"],rs.map(r=>[r.term,esc(r.code),esc(r.grade||"—"),statusBadge(r)])))+'</div>';$("course").showModal();}
 for(const y of [...new Set(students.map(s=>s.year))].sort())$("year").add(new Option(y,y));
 for(const g of groups)$("group").add(new Option(g,g));
 ["year","group","status"].forEach(id=>$(id).onchange=()=>{state[id]=$(id).value;render()});
@@ -142,7 +142,7 @@ $("search").oninput=()=>{state.q=$("search").value;render()};$("reset").onclick=
 $("gridBtn").onclick=()=>{state.view="grid";render()};$("listBtn").onclick=()=>{state.view="list";render()};
 $("closeProfile").onclick=()=>$("profile").close();$("closeCourse").onclick=()=>$("course").close();
 for(const d of [$("profile"),$("course")])d.addEventListener("click",e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}});
-const applyTheme=t=>{document.documentElement.dataset.theme=t;$("theme").textContent=t==="dark"?"?":"?";try{localStorage.setItem("perwalian-theme",t)}catch{}};
+const applyTheme=t=>{document.documentElement.dataset.theme=t;$("theme").textContent=t==="dark"?"☀":"☾";try{localStorage.setItem("perwalian-theme",t)}catch{}};
 let initial="light";try{initial=localStorage.getItem("perwalian-theme")|| (matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch{};applyTheme(initial);
 $("theme").onclick=()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
 bars("cohortBars",[...new Set(students.map(s=>s.year))].sort(),"year");bars("groupBars",groups,"group");render();
