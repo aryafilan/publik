@@ -151,7 +151,7 @@ for(const d of [$("profile"),$("course")])d.addEventListener("click",e=>{if(e.ta
 const applyTheme=t=>{document.documentElement.dataset.theme=t;$("theme").textContent=t==="dark"?"☀":"☾";try{localStorage.setItem("perwalian-theme",t)}catch{}};
 let initial="light";try{initial=localStorage.getItem("perwalian-theme")|| (matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch{};applyTheme(initial);
 $("theme").onclick=()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
-bars("cohortBars",[...new Set(students.map(s=>s.year))].sort(),"year");bars("groupBars",groups.filter(g=>students.some(s=>s.group===g)),"group");render();
+bars("cohortBars",[...new Set(students.map(s=>s.year))].sort(),"year");bars("groupBars",groups,"group");render();
 
 }
 async function unlock(event){
