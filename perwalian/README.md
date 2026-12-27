@@ -1,10 +1,10 @@
 # Perwalian
 
-Dashboard statis mandiri untuk prototipe sistem perwalian akademik. Buka `index.html` melalui browser atau GitHub Pages.
+Dashboard perwalian akademik statis. Akses melalui GitHub Pages dengan kode khusus dosen.
 
 ## Status
 
-Data seluruhnya **sintetis**, termasuk katalog, target total SKS, penempatan semester, kode, nilai dan riwayat pengulangan. Tidak ada data mahasiswa SIAKAD/Notion asli di repositori ini. UI bukan sumber akademik yang berwenang.
+Snapshot Notion 27 Desember 2026 mencakup 16 mahasiswa aktif angkatan 2022–2026, 848 slot. Data sebenarnya hanya berada dalam payload terenkripsi AES-256-GCM dengan nonce acak dan autentikasi; data dikompresi sebelum dienkripsi. Kode akses acak 256-bit tidak tersimpan di repositori. Tidak ada kode mahasiswa. Halaman dapat diakses publik, tetapi isi hanya dibuka di browser dengan kode dosen.
 
 ## Fitur
 
@@ -25,10 +25,14 @@ Data seluruhnya **sintetis**, termasuk katalog, target total SKS, penempatan sem
 - Jadwal rencana harus mengikuti pemasaran mata kuliah, termasuk versi geser dan kurikulum yang sesuai. Jadwal contoh sekarang belum menggunakan spreadsheet sesungguhnya.
 - Ringkasan tetap minimal; detail baru ditampilkan ketika dipilih. Tidak perlu menampilkan semua properti Notion.
 
-## Integrasi masa depan
+## Pembaruan dan batas keamanan
 
-Notion/SIAKAD tetap privat. Jangan commit nama, NIM, nilai, transkrip, data per individu yang dapat diidentifikasi, ekspor Notion, atau token akses ke repositori publik ini. GitHub Pages adalah static hosting, bukan kontrol akses data. Untuk dashboard mahasiswa asli, gunakan aplikasi/endpoint privat dengan autentikasi dan otorisasi server, akses sesuai peran, serta backend yang menyimpan token dan menjalankan sinkronisasi. Frontend publik ini tidak boleh menerima data pribadi tanpa otorisasi. Untuk tampilan benar-benar publik, gunakan contoh sintetis atau agregat yang tidak mengungkap individu.
+- Notion/SIAKAD tetap sumber privat; data sebenarnya tidak di-commit dalam plaintext. Jangan upload kode akses, ekspor Notion, file HTML privat atau token ke repositori ini, termasuk riwayat commit.
+- Untuk memperbarui snapshot, agent mengakses sumber secara privat, memverifikasi hasil, lalu membuat payload gzip + AES-256-GCM dengan nonce 12 byte baru. AAD `perwalian:v1`; payload menyimpan versi, IV dan ciphertext+tag dalam base64. Kode akses adalah kunci 32 byte base64url. Pertahankan kunci hanya jika pengguna dapat menyediakan kode melalui kanal privat; jika tidak, minta persetujuan untuk mengganti kode.
+- Kode hanya dipakai lokal di browser; tidak dikirim ke server dan tidak disimpan oleh aplikasi. CSP memblokir koneksi eksternal. Tombol Kunci memuat ulang halaman.
+- GitHub Pages publik tetap dapat menyalin payload terenkripsi. Kode yang bocor dapat membuka snapshot lama dalam riwayat GitHub. Tidak ada pencabutan akses penuh atau autentikasi server-side. Untuk penggunaan berkelanjutan, pertimbangkan hosting privat dengan autentikasi server.
+- Jangan memuat library atau script pihak ketiga pada dashboard ini. Jangan jadikan plaintext atau kunci sebagai artefak build/log.
 
 ## Verifikasi
 
-JavaScript diuji dengan pemeriksaan sintaks dan harness DOM minimal: render sembilan data demo, deduplikasi percobaan dengan kode berubah, D dan MK belum diambil, enam tab detail, riwayat MK, pencarian, mode daftar. Pengujian visual browser dan integrasi produksi belum dilakukan.
+Uji sintaks, dekripsi AES-GCM (termasuk WebCrypto browser), penolakan kode salah, render 16 mahasiswa, 848 slot dan kecocokan seluruh total SKS lulus Notion. Uji akses dilakukan pada harness DOM lokal. Tidak menyimpan kode akses di repo.
