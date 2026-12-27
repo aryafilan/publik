@@ -35,6 +35,14 @@ main.wrap{padding-top:12px!important}
 
 .student-name{align-items:flex-start;gap:9px}.student-name strong{min-width:0;overflow-wrap:anywhere;line-height:1.35}.student-meta{font-size:11px;color:var(--muted);text-align:right;line-height:1.35;flex:0 0 auto;max-width:52%;overflow-wrap:anywhere}
 @media(max-width:500px){.student-meta{font-size:10px;max-width:49%}}
+
+/* Official consortium palette: same color in cards and distribution panel. */
+.student[data-group="Aljabar"],#groupBars .barrow[data-v="Aljabar"]{--accent:#4678df;--bar:#4678df}
+.student[data-group="Analisis"],#groupBars .barrow[data-v="Analisis"]{--accent:#d35d98;--bar:#d35d98}
+.student[data-group="Komputasi"],#groupBars .barrow[data-v="Komputasi"]{--accent:#df8b32;--bar:#df8b32}
+.student[data-group="Terapan"],#groupBars .barrow[data-v="Terapan"]{--accent:#9165d5;--bar:#9165d5}
+.student[data-group="Statistika dan Aktuaria"],#groupBars .barrow[data-v="Statistika dan Aktuaria"]{--accent:#24a47a;--bar:#24a47a}
+.student[data-group="Belum memilih"],#groupBars .barrow[data-v="Belum memilih"]{--accent:#9397a1;--bar:#9397a1}
 </style>
 </head>
 <body><section id="gate" class="gate-shell" aria-labelledby="gate-title"><div class="gate-card"><div class="brand"><span class="mark" aria-hidden="true">∑</span><div><b>Animathics Academy</b><small>Perwalian akademik</small></div></div><div class="gate-intro"><span class="gate-lock" aria-hidden="true">⌑</span><h1 id="gate-title">Perwalian</h1><p>Akses dashboard dosen wali.</p></div><form id="unlockForm" method="post" autocomplete="on"><input type="hidden" name="username" value="dosen-perwalian" autocomplete="username"><label for="accessCode">Kode akses</label><div class="gate-input"><input id="accessCode" name="password" type="password" autocomplete="current-password" spellcheck="false" autocapitalize="none" placeholder="Masukkan kode akses" required><button type="button" id="toggleCode" aria-label="Tampilkan kode">Lihat</button></div><button type="submit" id="unlockButton">Buka dashboard <span aria-hidden="true">›</span></button><p id="unlockMessage" role="status"></p></form><div class="gate-footer">Data terenkripsi · Akses khusus dosen</div></div></section>
@@ -67,7 +75,7 @@ function runDashboard(students){
 // Snapshot privat Notion; tidak ada koneksi jaringan.
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const groups=["Aljabar","Analisis","Statistika dan Aktuaria","Komputasi","Terapan","Belum memilih"];
+const groups=["Aljabar","Analisis","Komputasi","Terapan","Statistika dan Aktuaria","Belum memilih"];
 const TARGET=148,OWN_TARGET=15;
 const byId=Object.fromEntries(students.flatMap(s=>s.slots.map(c=>[c.id,c])));
 const state={year:"",group:"",status:"",q:"",view:"grid",student:null,tab:"overview"};
