@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Penataan mata kuliah pilihan</title>
+<style>
+:root{color-scheme:light;--ink:#1d2b3e;--muted:#5d6d82;--blue:#2f62a8;--paper:#f0f4f9;--card:#fff;--line:#dbe3ed;--on:#fff;--u:#def3f0;--ut:#0f766e;--f:#fdeeb4;--ft:#7d5a00;--p:#f9d2d2;--pt:#a3182c;--e:#e6e8fc;--et:#4348b5;--slot:#a9b0e6;--abu:#e9edf3;--warn:#b3400a;--bay:0 1px 2px #1d2b3e12,0 4px 14px #1d2b3e0d;font:14px/1.35 "Segoe UI",system-ui,-apple-system,sans-serif}
+:root[data-theme=dark]{color-scheme:dark;--ink:#e8ebf0;--muted:#a3adbb;--blue:#8db8ee;--paper:#14171c;--card:#1d2127;--line:#313843;--on:#10151c;--u:#173734;--ut:#7fd8cd;--f:#463b14;--ft:#f2d06b;--p:#552329;--pt:#ffb0b5;--e:#2a2d50;--et:#b9bdfa;--slot:#565c99;--abu:#2a3039;--warn:#ffb08a;--bay:none}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink)}
+button,select,input{font:inherit;color:inherit}button,select{cursor:pointer}
+:focus-visible{outline:2px solid #d0a23c;outline-offset:1px}
+.wrap{width:min(1680px,100% - 32px);margin:auto}
+.atasan{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:12px 0 9px}
+h1{font-size:1.35rem;line-height:1.2;letter-spacing:-.02em;margin:0}
+#lihat{display:flex;flex-wrap:wrap;gap:3px;background:var(--abu);padding:3px;border-radius:10px}
+#lihat button{border:0;background:none;border-radius:8px;height:30px;padding:0 13px;font-weight:600;font-size:.9rem;color:var(--muted)}
+#lihat button:hover{color:var(--ink)}#lihat [aria-pressed=true]{background:var(--card);color:var(--blue);box-shadow:var(--bay)}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.bar>*{background:var(--card);border:1px solid var(--line);border-radius:8px;height:32px}
+.bar button{padding:0 11px;font-weight:600;font-size:.86rem;white-space:nowrap}.bar button:hover{border-color:var(--blue)}.bar button:disabled{opacity:.45;cursor:default;border-color:var(--line)}
+.bar [aria-pressed=true]{background:var(--e);border-color:transparent;color:var(--et)}
+.bar .utama{background:var(--ut);border-color:var(--ut);color:var(--on)}
+.bar select{padding:0 8px;font-size:.9rem;font-weight:600}option{background:var(--card);color:var(--ink)}
+#info{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin:0 0 10px;color:var(--muted);font-size:.88rem}
+#info b{color:var(--ink)}#info .w{display:inline-flex;align-items:center;gap:5px}#info .w::before{content:"";width:12px;height:12px;border-radius:4px;background:var(--c);border:1px solid #0000001a}
+.kerja{display:grid;grid-template-columns:250px minmax(0,1fr);gap:14px;align-items:start}
+#rak{position:sticky;top:10px;max-height:calc(100vh - 20px);display:flex;flex-direction:column;background:var(--card);border-radius:14px;box-shadow:var(--bay);padding:12px}
+#rak h2{font-size:1rem;margin:0}#sisa{color:var(--muted);font-size:.82rem;margin:1px 0 8px}
+#rak select,#rak input{width:100%;height:33px;border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:0 8px;margin-bottom:6px}
+#rak>*{flex:none}#rak #daftar{flex:0 1 auto;overflow:auto;display:grid;gap:4px;align-content:start;padding:2px;min-height:60px}
+.mk{display:flex;gap:8px;align-items:center;text-align:left;background:var(--e);border:0;border-radius:8px;padding:6px 10px;width:100%;cursor:grab;font-size:.92rem;line-height:1.25}
+.mk:hover{box-shadow:0 0 0 1.5px var(--et)}.mk small{display:block}.mk i,.asal{margin-left:auto;font-style:normal;color:var(--et);font-size:.76rem;white-space:nowrap}
+small.kd{color:var(--muted);font-size:.76rem;font-variant-numeric:tabular-nums;display:none}.kode small.kd{display:block}
+#papan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sem{background:var(--card);border-radius:14px;box-shadow:var(--bay);padding:11px 10px 10px}
+.sem{display:flex;flex-direction:column}.sem header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 8px;padding:0 4px 8px}
+.sem h2{font-size:1.06rem;margin:0;letter-spacing:-.01em;white-space:nowrap}
+.sem header p{margin:1px 0 0;color:var(--muted);font-size:.82rem;width:100%;display:flex;justify-content:space-between;gap:8px}.ak{font-weight:700;font-size:.92rem;color:var(--blue);white-space:nowrap}
+.sem footer{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:auto;padding:9px 9px 0 4px;font-weight:700}.sem footer small{font-weight:500;font-size:.8rem;color:var(--et)}.sem footer span{margin-left:auto}
+.st{font-size:.72rem;font-weight:650;border-radius:20px;padding:1px 8px;background:var(--abu);color:var(--muted);vertical-align:2px;margin-left:5px;letter-spacing:0}.st.next{background:var(--blue);color:var(--on)}.st.now{background:var(--u);color:var(--ut)}
+.sem.next{box-shadow:var(--bay),0 0 0 2px var(--blue)}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+li{display:flex;align-items:center;gap:7px;min-height:27px;border-radius:7px;padding:3px 9px;font-size:.92rem;line-height:1.25}
+li .t{flex:1}li b{font-weight:600;font-variant-numeric:tabular-nums;font-size:.88rem;width:12px;text-align:center}
+.u{background:var(--u)}.u b{color:var(--ut)}.f{background:var(--f)}.f b{color:var(--ft)}.p{background:var(--p)}.p b{color:var(--pt)}.e{background:var(--e);cursor:grab}.e b{color:var(--et)}
+.jd{min-height:0;padding:5px 4px 0;font-size:.78rem;font-weight:700;color:var(--et)}
+.k0{border:1.5px dashed var(--slot);color:var(--muted);font-size:.84rem}
+.opsi{font-size:.74rem;color:var(--ft);white-space:nowrap}
+.e button{border:0;background:none;color:var(--et);border-radius:6px;width:22px;height:20px;line-height:1;padding:0;font-size:1rem;opacity:.65}.e button:hover{opacity:1;background:#7f86e63d}
+.seret .bisa,.pilih .bisa{outline:2px dashed var(--slot);outline-offset:2px}.pilih .bisa{cursor:pointer}
+.sem.atas{outline:3px solid var(--et)!important;outline-offset:0}.e.sela{box-shadow:0 -3px 0 var(--et)}
+.seret .tolak,.pilih .tolak{opacity:.4}#rak.atas{outline:3px solid var(--et)}.mk.aktif,.e.aktif{outline:2px solid #d0a23c}
+#kabar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#1d2b3e;color:#fff;padding:9px 16px;border-radius:10px;font-size:.9rem;max-width:90vw;box-shadow:0 6px 24px #0004;z-index:5}#kabar:empty{display:none}
+.cat{color:var(--muted);font-size:.84rem;margin:14px 0 20px;max-width:105ch}
+@media(max-width:1180px){#papan{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.kerja{grid-template-columns:210px minmax(0,1fr)}#papan{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.wrap{width:calc(100% - 20px)}.kerja{grid-template-columns:minmax(0,1fr)}#rak{max-height:40vh;z-index:2}.bar>*,#lihat button{height:36px}.e button{width:32px;height:28px}}
+@media print{.bar,#lihat,#rak,.cat,#kabar,.e button,.k0{display:none!important}.kerja{display:block}#papan{grid-template-columns:repeat(4,minmax(0,1fr))}.sem{break-inside:avoid;box-shadow:none;border:1px solid var(--line)}body{background:#fff}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}@page{size:landscape;margin:10mm}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="atasan"><h1>Penataan Mata Kuliah</h1><div id="lihat" role="group" aria-label="Tampilan"></div></div>
+<div class="bar">
+<select id="per" aria-label="Periode"><option value="">Ganjil dan genap</option><option value="1">Ganjil saja</option><option value="0">Genap saja</option></select>
+<button id="ringkas" type="button" aria-pressed="false">Ringkas wajib</button>
+<button id="kode" type="button" aria-pressed="false">Tampilkan kode</button>
+<button id="isiK" type="button">Kembali ke bawaan</button>
+<button id="urung" type="button">Urungkan</button>
+<button id="kosong" type="button">Kosongkan</button>
+<button id="tema" type="button" aria-pressed="false">Mode gelap</button>
+<button id="xlsx" type="button" class="utama">Simpan ke Excel</button>
+</div>
+<div id="info"></div>
+<div class="kerja">
+<aside id="rak"><h2>MK pilihan</h2><div id="sisa"></div>
+<select id="pem" aria-label="Peminatan"><option>Aljabar</option><option>Analisis</option><option>Komputasi</option><option>Statistika dan Aktuaria</option><option>Terapan</option><option>MBKM</option><option value="">Semua</option></select>
+<input id="cari" type="search" placeholder="Cari nama atau kode" aria-label="Cari MK pilihan">
+<div id="daftar"></div></aside>
+<main id="papan"></main>
+</div>
+<p class="cat"><b>Rancangan, bukan jadwal resmi.</b> MK pilihan yang benar-benar dibuka mengikuti pengumuman program studi. Pilih peminatan untuk melihat sebaran bawaannya, lalu geser sesuai kebutuhan. Tarik MK pilihan ke semester tujuan, atau klik MK lalu klik semesternya. Tarik kembali ke daftar atau tekan × untuk mengeluarkan. “Smt” adalah semester asal di katalog. Total SKS menghitung MK wajib dan pilihan sebanyak slotnya. Susunan di tampilan tahun dan tampilan angkatan saling terhubung. Susunan tersimpan otomatis di peramban ini saja, jadi simpan ke Excel bila sudah pas.</p>
+</div>
+<div id="kabar" role="status"></div>
+<script>{
+const DATA={"angkatan":{"2026":{"kur":"Kurikulum 2026","jatah":{"4":2,"5":2,"6":5,"7":2},"wajib":[[1,"26000011A01","Pancasila",2,"U",0],
+[1,"26000011B01","Bahasa Arab Umum",2,"U",0],
+[1,"26000011B02","Struktur dan Kosa Kata Arab",2,"U",0],
+[1,"26000011B08","Sejarah Peradaban Islam",2,"U",0],
+[1,"26060111C01","Sains Dasar",2,"F",0],
+[1,"26060111D01","Kalkulus I",4,"P",0],
+[1,"26060111D03","Logika dan Himpunan",3,"P",0],
+[1,"26060111D05","Matematika Diskrit",3,"P",0],
+[2,"26000011A02","Kewarganegaraan",2,"U",0],
+[2,"26000011A03","Bahasa Indonesia",2,"U",0],
+[2,"26000011B03","Bahasa Arab Akademik",2,"U",0],
+[2,"26000011B04","Bahasa Arab Komunikatif",2,"U",0],
+[2,"26000011B09","Studi al-Qur’an dan Hadis",2,"U",0],
+[2,"26060111D02","Kalkulus II",4,"P",0],
+[2,"26060111D04","Algoritma dan Pemrograman",3,"P",0],
+[2,"26060111D06","Aljabar Linear Elementer",3,"P",0],
+[3,"26000011B05","Bahasa Inggris Umum",2,"U",0],
+[3,"26000011B07","Filsafat Ilmu",2,"U",0],
+[3,"26060111D07","Pemrograman Komputer",3,"P",0],
+[3,"26060111D09","Kalkulus Peubah Banyak",4,"P",0],
+[3,"26060111D11","Statistika Elementer",3,"P",0],
+[3,"26060111D13","Pengantar Analisis Real I",3,"P",0],
+[3,"26060111D15","Pengantar Struktur Aljabar I",3,"P",0],
+[4,"26000011B06","Bahasa Inggris Akademik",2,"U",0],
+[4,"26060111D08","Geometri Analitik",3,"P",0],
+[4,"26060111D10","Persamaan Diferensial Biasa",3,"P",0],
+[4,"26060111D12","Teori Probabilitas",3,"P",0],
+[4,"26060111D14","Pengantar Analisis Real II",3,"P",0],
+[4,"26060111D16","Pengantar Struktur Aljabar II",3,"P",0],
+[4,"26060111D18","Fungsi Kompleks",3,"P",0],
+[5,"26060111D17","Pengantar Statistika Matematika",3,"P",0],
+[5,"26060111D19","Metode Numerik",3,"P",0],
+[5,"26060111D20","Persamaan Diferensial Parsial",3,"P",0],
+[5,"26060111D21","Pemodelan Matematika",3,"P",0],
+[5,"26060111D22","Riset Operasi",3,"P",0],
+[5,"26060111D23","Metodologi Penelitian",3,"P",0],
+[6,"26000011B10","Kuliah Kerja Mahasiswa",2,"F",0],
+[6,"26060111D24","Karir dalam Matematika",2,"P",0],
+[6,"26060111D25","MathPreneurship",3,"P",0],
+[7,"26060111C02","Praktik Kerja Lapangan (PKL)",2,"F",0],
+[7,"26060111D26","Seminar Matematika",2,"F",1],
+[7,"26060111D27","Skripsi",6,"F",1],
+[8,"26060111D26","Seminar Matematika",2,"F",1],
+[8,"26060111D27","Skripsi",6,"F",1]],"pilihan":[["26060112E01","Kapita Selekta Aljabar",3,"Aljabar","6"],
+["26060112E02","Pengantar Pemodelan Aljabar Linier",3,"Aljabar","4"],
+["26060112E03","Logika Fuzzy",3,"Aljabar","5"],
+["26060112E04","Pengantar Teori Graf",3,"Aljabar","5"],
+["26060112E05","Teori Bilangan",3,"Aljabar","5"],
+["26060112E06","Teori Grup Hingga",3,"Aljabar","5"],
+["26060112E07","Aljabar Boolean",3,"Aljabar","6"],
+["26060112E08","Kriptografi",3,"Aljabar","6"],
+["26060112E09","Pengantar Teori Modul dan Representasi",3,"Aljabar","6"],
+["26060112E10","Teori Komputasi Graf",3,"Aljabar","6"],
+["26060112E11","Teori Matriks",3,"Aljabar","6"],
+["26060112E12","Teori Pengkodean",3,"Aljabar","6"],
+["26060112E13","Aljabar Komputasi",3,"Aljabar","7"],
+["26060112E14","Aljabar Linier Numerik",3,"Aljabar","7"],
+["26060112E15","Pemrograman Kriptografi",3,"Aljabar","7"],
+["26060112E16","Pengantar Teori Latis",3,"Aljabar","7"],
+["26060112E21","Kapita Selekta Analisis",3,"Analisis","6"],
+["26060112E22","Analisis Vektor",3,"Analisis","4"],
+["26060112E23","Geometri Non Euclid",3,"Analisis","5"],
+["26060112E24","Pengantar Topologi",3,"Analisis","5"],
+["26060112E25","Pengantar Analisis Fungsional",3,"Analisis","6"],
+["26060112E26","Pengantar Ruang Barisan",3,"Analisis","6"],
+["26060112E27","Teori Ukuran",3,"Analisis","6"],
+["26060112E28","Pengantar Transformasi Fourier",3,"Analisis","6"],
+["26060112E29","Pengantar Teori Fraktal",3,"Analisis","6"],
+["26060112E30","Pengantar Teori Operator",3,"Analisis","7"],
+["26060112E31","Teori Integral",3,"Analisis","7"],
+["26060112E32","Kalkulus Beda Hingga",3,"Analisis","7"],
+["26060112E33","Pengantar Ruang Riesz",3,"Analisis","7"],
+["26060112E41","Kapita Selekta Komputasi",3,"Komputasi","6"],
+["26060112E42","Struktur Data",3,"Komputasi","4"],
+["26060112E43","Desain dan Analisis Algoritma",3,"Komputasi","5"],
+["26060112E44","Kecerdasan Buatan",3,"Komputasi","5"],
+["26060112E45","Basis Data",3,"Komputasi","6"],
+["26060112E46","Jaringan Syaraf Tiruan",3,"Komputasi","6"],
+["26060112E47","Bioinformatika",3,"Komputasi","6"],
+["26060112E48","Pengolahan Citra dan Pengenalan Pola",3,"Komputasi","6"],
+["26060112E49","Machine Learning",3,"Komputasi","7"],
+["26060112E50","Data Mining",3,"Komputasi","7"],
+["26060112E51","Pemrograman Web",3,"Komputasi","7"],
+["26060112E61","Kapita Selekta Statistika",3,"Statistika dan Aktuaria","6"],
+["26060112E62","Metode Survei Sampling",3,"Statistika dan Aktuaria","4"],
+["26060112E63","Pengantar Rancangan Percobaan",3,"Statistika dan Aktuaria","4"],
+["26060112E64","Analisis Data Sains",3,"Statistika dan Aktuaria","5"],
+["26060112E65","Komputasi Statistika",3,"Statistika dan Aktuaria","5"],
+["26060112E66","Pengantar Proses Stokastik",3,"Statistika dan Aktuaria","5"],
+["26060112E67","Statistika Nonparametrik",3,"Statistika dan Aktuaria","5"],
+["26060112E68","Analisis Multivariat",3,"Statistika dan Aktuaria","6"],
+["26060112E69","Analisis Regresi Terapan",3,"Statistika dan Aktuaria","6"],
+["26060112E70","Statistika Pengendalian Kualitas",3,"Statistika dan Aktuaria","6"],
+["26060112E71","Time Series",3,"Statistika dan Aktuaria","6"],
+["26060112E72","Matematika Ekonomi",3,"Statistika dan Aktuaria","5"],
+["26060112E73","Matematika Keuangan",3,"Statistika dan Aktuaria","5"],
+["26060112E74","Matematika Aktuaria",3,"Statistika dan Aktuaria","6"],
+["26060112E75","Ekonometri",3,"Statistika dan Aktuaria","6"],
+["26060112E76","Matematika Asuransi dan Industri",3,"Statistika dan Aktuaria","7"],
+["26060112E77","Komputasi Ekonometri",3,"Statistika dan Aktuaria","7"],
+["26060112E81","Kapita Selekta Matematika Terapan",3,"Terapan","6"],
+["26060112E82","Simulasi dan Komputasi Matematika",3,"Terapan","4"],
+["26060112E83","Fungsi Khusus",3,"Terapan","5"],
+["26060112E84","Sistem Dinamik",3,"Terapan","5"],
+["26060112E85","Masalah Nilai Batas",3,"Terapan","6"],
+["26060112E86","Matematika Biologi",3,"Terapan","6"],
+["26060112E87","Pengantar Teori Optimasi",3,"Terapan","6"],
+["26060112E88","Riset Operasi Lanjut",3,"Terapan","6"],
+["26060112E89","Pengantar Teori Gelombang",3,"Terapan","7"],
+["26060112E90","Persamaan Diferensial Parsial Numerik",3,"Terapan","7"],
+["26060112E91","Kontrol Optimal",3,"Terapan","7"],
+["26060112F01","MBKM 1",3,"MBKM","5,6,7"],
+["26060112F02","MBKM 2",3,"MBKM","5,6,7"],
+["26060112F03","MBKM 3",3,"MBKM","5,6,7"]]},"2025":{"kur":"Kurikulum 2022 geser","jatah":{"4":1,"5":2,"6":5,"7":1},"wajib":[[1,"24000011A01","Pancasila",2,"U",0],
+[1,"24000011A03","Bahasa Indonesia",2,"U",0],
+[1,"24000011B01","Bahasa Arab Dasar",2,"U",0],
+[1,"24000011B02","Struktur dan Kosakata Arab",2,"U",0],
+[1,"24000011B07","Filsafat Ilmu",2,"U",0],
+[1,"22060111C01","Sains Dasar",2,"F",0],
+[1,"22060111D01","Kalkulus I",4,"P",0],
+[1,"22060111D03","Logika dan Himpunan",3,"P",0],
+[1,"22060111D05","Geometri",3,"P",0],
+[2,"24000011A02","Kewarganegaraan",2,"U",0],
+[2,"24000011B03","Bahasa Arab Komunikatif",2,"U",0],
+[2,"24000011B04","Bahasa Arab Praktis",2,"U",0],
+[2,"24000011B08","Sejarah Peradaban Islam",2,"U",0],
+[2,"24000011B09","Teosofi",2,"U",0],
+[2,"22060111D02","Kalkulus II",4,"P",0],
+[2,"22060111D04","Algoritma dan Pemrograman",3,"P",0],
+[2,"22060111D06","Aljabar Linier Elementer",3,"P",0],
+[3,"24000011B05","Bahasa Inggris Umum",3,"U",0],
+[3,"24000011B10","Studi al-Qur’an dan Hadis",2,"U",0],
+[3,"24000011B11","Studi Fiqih",2,"U",0],
+[3,"22060111D07","Pemrograman Komputer",3,"P",0],
+[3,"22060111D09","Kalkulus Peubah Banyak",4,"P",0],
+[3,"22060111D11","Statistika Elementer",3,"P",0],
+[3,"22060111D13","Pengantar Analisis Real I",3,"P",0],
+[3,"22060111D15","Pengantar Struktur Aljabar I",3,"P",0],
+[4,"24000011B06","Bahasa Inggris Akademik",3,"U",0],
+[4,"22060111D08","Matematika Diskrit",3,"P",0],
+[4,"22060111D10","Persamaan Diferensial Biasa",3,"P",0],
+[4,"22060111D12","Teori Peluang",3,"P",0],
+[4,"22060111D14","Pengantar Analisis Real II",3,"P",0],
+[4,"22060111D16","Pengantar Struktur Aljabar II",3,"P",0],
+[4,"22060111D18","Fungsi Kompleks",3,"P",0],
+[5,"22060111D17","Pengantar Statistika Matematika",3,"P",0],
+[5,"22060111D19","Analisis Numerik",3,"P",0],
+[5,"22060111D20","Persamaan Diferensial Parsial",3,"P",0],
+[5,"22060111D21","Pemodelan Matematika",3,"P",0],
+[5,"22060111D22","Riset Operasi",3,"P",0],
+[5,"22060111D24","Metodologi Penelitian",3,"P",0],
+[6,"24000011B12","Kuliah Kerja Mahasiswa (KKM)",2,"F",0],
+[6,"22060111D23","Karir dalam Matematika",2,"P",0],
+[7,"22060111C02","PKL",2,"F",0],
+[7,"22060111D25","Seminar Matematika",2,"F",1],
+[7,"22060111D26","Skripsi",6,"F",1],
+[8,"22060111D25","Seminar Matematika",2,"F",1],
+[8,"22060111D26","Skripsi",6,"F",1]],"pilihan":[["22060112E01","Kapita Selekta Aljabar",3,"Aljabar","6"],
+["22060112E02","Logika Fuzzy",3,"Aljabar","5"],
+["22060112E03","Teori Bilangan",3,"Aljabar","4"],
+["22060112E04","Pengantar Teori Graf",3,"Aljabar","5"],
+["22060112E05","Teori Grup Hingga",3,"Aljabar","5"],
+["22060112E06","Aljabar Linier Lanjut",3,"Aljabar","5"],
+["22060112E07","Komputasi Graf",3,"Aljabar","6"],
+["22060112E08","Kriptografi",3,"Aljabar","5"],
+["22060112E09","Teori Pengkodean",3,"Aljabar","6"],
+["22060112E10","Aljabar Komputer",3,"Aljabar","6"],
+["22060112E11","Pemrograman Kriptografi",3,"Aljabar","6"],
+["22060112E12","Pengantar Teori Modul",3,"Aljabar","6"],
+["22060112E13","Pengantar Teori Representasi",3,"Aljabar","6"],
+["22060112E14","Pengantar Teori Latis",3,"Aljabar","6"],
+["22060112E21","Kapita Selekta Analisis",3,"Analisis","6"],
+["22060112E22","Analisis Vektor",3,"Analisis","4"],
+["22060112E23","Pengantar Ruang Barisan",3,"Analisis","4"],
+["22060112E24","Pengantar Topologi",3,"Analisis","4"],
+["22060112E25","Pengantar Analisis Fungsional",3,"Analisis","5"],
+["22060112E26","Pengantar Teori Operator",3,"Analisis","5"],
+["22060112E27","Teori Ukuran",3,"Analisis","5"],
+["22060112E28","Teori Integral",3,"Analisis","5"],
+["22060112E29","Pengantar Teori Fraktal",3,"Analisis","6"],
+["22060112E30","Kalkulus Beda Hingga",3,"Analisis","6"],
+["22060112E31","Ruang Lebesgue",3,"Analisis","6"],
+["22060112E32","Pengantar Ruang Metrik",3,"Analisis","6"],
+["22060112E33","Transformasi Fourier",3,"Analisis","6"],
+["22060112E41","Kapita Selekta Komputasi",3,"Komputasi","6"],
+["22060112E42","Desain dan Analisis Algoritma",3,"Komputasi","4"],
+["22060112E43","Struktur Data",3,"Komputasi","4"],
+["22060112E44","Kecerdasan Buatan",3,"Komputasi","5"],
+["22060112E45","Pemrograman Web",3,"Komputasi","5"],
+["22060112E46","Basis Data",3,"Komputasi","5"],
+["22060112E47","Machine Learning",3,"Komputasi","6"],
+["22060112E48","Data Mining",3,"Komputasi","6"],
+["22060112E49","Pengolahan Citra dan Pengenalan Pola",3,"Komputasi","6"],
+["22060112E61","Kapita Selekta Statistik",3,"Statistika dan Aktuaria","6"],
+["22060112E62","Analisis Data Sains",3,"Statistika dan Aktuaria","5"],
+["22060112E63","Analisis Multivariat",3,"Statistika dan Aktuaria","6"],
+["22060112E64","Analisis Regresi Terapan",3,"Statistika dan Aktuaria","6"],
+["22060112E65","Komputasi Statistik",3,"Statistika dan Aktuaria","5"],
+["22060112E66","Metode Survey Sampling",3,"Statistika dan Aktuaria","4"],
+["22060112E67","Pengantar Rancangan Percobaan",3,"Statistika dan Aktuaria","4"],
+["22060112E68","Pengendalian Kualitas Statistik",3,"Statistika dan Aktuaria","6"],
+["22060112E69","Pengantar Proses Stokastik",3,"Statistika dan Aktuaria","5"],
+["22060112E70","Riset Sosial",3,"Statistika dan Aktuaria","5"],
+["22060112E71","Time Series",3,"Statistika dan Aktuaria","6"],
+["22060112E72","Kapita Selekta Aktuaria",3,"Statistika dan Aktuaria","6"],
+["22060112E73","Aktuaria",3,"Statistika dan Aktuaria","5"],
+["22060112E74","Ekonometri",3,"Statistika dan Aktuaria","4"],
+["22060112E75","Matematika Asuransi dan Industri",3,"Statistika dan Aktuaria","6"],
+["22060112E76","Matematika Ekonomi",3,"Statistika dan Aktuaria","5"],
+["22060112E77","Matematika Keuangan",3,"Statistika dan Aktuaria","5"],
+["22060112E78","Pengantar Manajemen Investasi",3,"Statistika dan Aktuaria","6"],
+["22060112E79","Pengantar Teori Risiko",3,"Statistika dan Aktuaria","6"],
+["22060112E81","Kapita Selekta Terapan",3,"Terapan","6"],
+["22060112E82","Simulasi dan Komputasi Matematika",3,"Terapan","4"],
+["22060112E83","Fungsi Khusus",3,"Terapan","5"],
+["22060112E84","Sistem Dinamik",3,"Terapan","5"],
+["22060112E85","Pengantar Teori Gelombang",3,"Terapan","5"],
+["22060112E86","Masalah Syarat Batas",3,"Terapan","6"],
+["22060112E87","Matematika Biologi",3,"Terapan","4"],
+["22060112E88","Persamaan Diferensial Parsial Numerik",3,"Terapan","6"],
+["22060112E89","Pengantar Teori Optimasi",3,"Terapan","6"],
+["22060112E90","Riset Operasi Lanjut",3,"Terapan","6"],
+["22060112F01","Entrepreneurship",3,"MBKM","6"],
+["22060112F02","Pengantar Olimpiade Matematika SMA",3,"MBKM","7"],
+["22060112F03","MBKM 1",3,"MBKM","7"],
+["22060112F04","MBKM 2",3,"MBKM","7"],
+["22060112F05","MBKM 3",3,"MBKM","7"]]},"2024":{"kur":"Kurikulum 2022","jatah":{"4":2,"5":2,"6":5,"7":1},"wajib":[[1,"24000011A01","Pancasila",2,"U",0],
+[1,"24000011A03","Bahasa Indonesia",2,"U",0],
+[1,"24000011B01","Bahasa Arab Dasar",2,"U",0],
+[1,"24000011B02","Struktur dan Kosakata Arab",2,"U",0],
+[1,"24000011B07","Filsafat Ilmu",2,"U",0],
+[1,"22060111C01","Sains Dasar",2,"F",0],
+[1,"22060111D01","Kalkulus I",4,"P",0],
+[1,"22060111D03","Logika dan Himpunan",3,"P",0],
+[1,"22060111D05","Geometri",3,"P",0],
+[2,"24000011A02","Kewarganegaraan",2,"U",0],
+[2,"24000011B03","Bahasa Arab Komunikatif",2,"U",0],
+[2,"24000011B04","Bahasa Arab Praktis",2,"U",0],
+[2,"24000011B08","Sejarah Peradaban Islam",2,"U",0],
+[2,"24000011B09","Teosofi",2,"U",0],
+[2,"22060111D02","Kalkulus II",4,"P",0],
+[2,"22060111D04","Algoritma dan Pemrograman",3,"P",0],
+[2,"22060111D06","Aljabar Linier Elementer",3,"P",0],
+[2,"22060111D08","Matematika Diskrit",3,"P",0],
+[3,"24000011B05","Bahasa Inggris Umum",3,"U",0],
+[3,"24000011B10","Studi al-Qur’an dan Hadis",2,"U",0],
+[3,"24000011B11","Studi Fiqih",2,"U",0],
+[3,"22060111D07","Pemrograman Komputer",3,"P",0],
+[3,"22060111D09","Kalkulus Peubah Banyak",4,"P",0],
+[3,"22060111D11","Statistika Elementer",3,"P",0],
+[3,"22060111D13","Pengantar Analisis Real I",3,"P",0],
+[3,"22060111D15","Pengantar Struktur Aljabar I",3,"P",0],
+[4,"24000011B06","Bahasa Inggris Akademik",3,"U",0],
+[4,"22060111D10","Persamaan Diferensial Biasa",3,"P",0],
+[4,"22060111D12","Teori Peluang",3,"P",0],
+[4,"22060111D14","Pengantar Analisis Real II",3,"P",0],
+[4,"22060111D16","Pengantar Struktur Aljabar II",3,"P",0],
+[4,"22060111D18","Fungsi Kompleks",3,"P",0],
+[5,"22060111D17","Pengantar Statistika Matematika",3,"P",0],
+[5,"22060111D19","Analisis Numerik",3,"P",0],
+[5,"22060111D20","Persamaan Diferensial Parsial",3,"P",0],
+[5,"22060111D21","Pemodelan Matematika",3,"P",0],
+[5,"22060111D22","Riset Operasi",3,"P",0],
+[5,"22060111D24","Metodologi Penelitian",3,"P",0],
+[6,"24000011B12","Kuliah Kerja Mahasiswa (KKM)",2,"F",0],
+[6,"22060111D23","Karir dalam Matematika",2,"P",0],
+[7,"22060111C02","PKL",2,"F",0],
+[7,"22060111D25","Seminar Matematika",2,"F",1],
+[7,"22060111D26","Skripsi",6,"F",1],
+[8,"22060111D25","Seminar Matematika",2,"F",1],
+[8,"22060111D26","Skripsi",6,"F",1]],"pilihan":[["22060112E01","Kapita Selekta Aljabar",3,"Aljabar","6"],
+["22060112E02","Logika Fuzzy",3,"Aljabar","4"],
+["22060112E03","Teori Bilangan",3,"Aljabar","4"],
+["22060112E04","Pengantar Teori Graf",3,"Aljabar","4"],
+["22060112E05","Teori Grup Hingga",3,"Aljabar","4"],
+["22060112E06","Aljabar Linier Lanjut",3,"Aljabar","5"],
+["22060112E07","Komputasi Graf",3,"Aljabar","5"],
+["22060112E08","Kriptografi",3,"Aljabar","5"],
+["22060112E09","Teori Pengkodean",3,"Aljabar","5"],
+["22060112E10","Aljabar Komputer",3,"Aljabar","6"],
+["22060112E11","Pemrograman Kriptografi",3,"Aljabar","6"],
+["22060112E12","Pengantar Teori Modul",3,"Aljabar","6"],
+["22060112E13","Pengantar Teori Representasi",3,"Aljabar","6"],
+["22060112E14","Pengantar Teori Latis",3,"Aljabar","6"],
+["22060112E21","Kapita Selekta Analisis",3,"Analisis","6"],
+["22060112E22","Analisis Vektor",3,"Analisis","4"],
+["22060112E23","Pengantar Ruang Barisan",3,"Analisis","4"],
+["22060112E24","Pengantar Topologi",3,"Analisis","4"],
+["22060112E25","Pengantar Analisis Fungsional",3,"Analisis","5"],
+["22060112E26","Pengantar Teori Operator",3,"Analisis","5"],
+["22060112E27","Teori Ukuran",3,"Analisis","5"],
+["22060112E28","Teori Integral",3,"Analisis","5"],
+["22060112E29","Pengantar Teori Fraktal",3,"Analisis","6"],
+["22060112E30","Kalkulus Beda Hingga",3,"Analisis","6"],
+["22060112E31","Ruang Lebesgue",3,"Analisis","6"],
+["22060112E32","Pengantar Ruang Metrik",3,"Analisis","6"],
+["22060112E33","Transformasi Fourier",3,"Analisis","6"],
+["22060112E41","Kapita Selekta Komputasi",3,"Komputasi","6"],
+["22060112E42","Desain dan Analisis Algoritma",3,"Komputasi","4"],
+["22060112E43","Struktur Data",3,"Komputasi","4"],
+["22060112E44","Kecerdasan Buatan",3,"Komputasi","5"],
+["22060112E45","Pemrograman Web",3,"Komputasi","5"],
+["22060112E46","Basis Data",3,"Komputasi","5"],
+["22060112E47","Machine Learning",3,"Komputasi","6"],
+["22060112E48","Data Mining",3,"Komputasi","6"],
+["22060112E49","Pengolahan Citra dan Pengenalan Pola",3,"Komputasi","6"],
+["22060112E61","Kapita Selekta Statistik",3,"Statistika dan Aktuaria","6"],
+["22060112E62","Analisis Data Sains",3,"Statistika dan Aktuaria","5"],
+["22060112E63","Analisis Multivariat",3,"Statistika dan Aktuaria","6"],
+["22060112E64","Analisis Regresi Terapan",3,"Statistika dan Aktuaria","6"],
+["22060112E65","Komputasi Statistik",3,"Statistika dan Aktuaria","5"],
+["22060112E66","Metode Survey Sampling",3,"Statistika dan Aktuaria","4"],
+["22060112E67","Pengantar Rancangan Percobaan",3,"Statistika dan Aktuaria","4"],
+["22060112E68","Pengendalian Kualitas Statistik",3,"Statistika dan Aktuaria","6"],
+["22060112E69","Pengantar Proses Stokastik",3,"Statistika dan Aktuaria","5"],
+["22060112E70","Riset Sosial",3,"Statistika dan Aktuaria","5"],
+["22060112E71","Time Series",3,"Statistika dan Aktuaria","6"],
+["22060112E72","Kapita Selekta Aktuaria",3,"Statistika dan Aktuaria","6"],
+["22060112E73","Aktuaria",3,"Statistika dan Aktuaria","5"],
+["22060112E74","Ekonometri",3,"Statistika dan Aktuaria","4"],
+["22060112E75","Matematika Asuransi dan Industri",3,"Statistika dan Aktuaria","6"],
+["22060112E76","Matematika Ekonomi",3,"Statistika dan Aktuaria","5"],
+["22060112E77","Matematika Keuangan",3,"Statistika dan Aktuaria","5"],
+["22060112E78","Pengantar Manajemen Investasi",3,"Statistika dan Aktuaria","6"],
+["22060112E79","Pengantar Teori Risiko",3,"Statistika dan Aktuaria","6"],
+["22060112E81","Kapita Selekta Terapan",3,"Terapan","6"],
+["22060112E82","Simulasi dan Komputasi Matematika",3,"Terapan","4"],
+["22060112E83","Fungsi Khusus",3,"Terapan","5"],
+["22060112E84","Sistem Dinamik",3,"Terapan","5"],
+["22060112E85","Pengantar Teori Gelombang",3,"Terapan","5"],
+["22060112E86","Masalah Syarat Batas",3,"Terapan","6"],
+["22060112E87","Matematika Biologi",3,"Terapan","4"],
+["22060112E88","Persamaan Diferensial Parsial Numerik",3,"Terapan","6"],
+["22060112E89","Pengantar Teori Optimasi",3,"Terapan","6"],
+["22060112E90","Riset Operasi Lanjut",3,"Terapan","6"],
+["22060112F01","Entrepreneurship",3,"MBKM","7"],
+["22060112F02","Pengantar Olimpiade Matematika SMA",3,"MBKM","7"],
+["22060112F03","MBKM 1",3,"MBKM","7"],
+["22060112F04","MBKM 2",3,"MBKM","7"],
+["22060112F05","MBKM 3",3,"MBKM","7"]]},"2023":{"kur":"Kurikulum 2022","jatah":{"4":2,"5":3,"6":4,"7":1},"wajib":[[1,"24000011A01","Pancasila",2,"U",0],
+[1,"24000011A03","Bahasa Indonesia",2,"U",0],
+[1,"24000011B01","Bahasa Arab Dasar",2,"U",0],
+[1,"24000011B02","Struktur dan Kosakata Arab",2,"U",0],
+[1,"24000011B07","Filsafat Ilmu",2,"U",0],
+[1,"22060111C01","Sains Dasar",2,"F",0],
+[1,"22060111D01","Kalkulus I",4,"P",0],
+[1,"22060111D03","Logika dan Himpunan",3,"P",0],
+[1,"22060111D05","Geometri",3,"P",0],
+[2,"24000011A02","Kewarganegaraan",2,"U",0],
+[2,"24000011B03","Bahasa Arab Komunikatif",2,"U",0],
+[2,"24000011B04","Bahasa Arab Praktis",2,"U",0],
+[2,"24000011B08","Sejarah Peradaban Islam",2,"U",0],
+[2,"24000011B09","Teosofi",2,"U",0],
+[2,"22060111D02","Kalkulus II",4,"P",0],
+[2,"22060111D04","Algoritma dan Pemrograman",3,"P",0],
+[2,"22060111D06","Aljabar Linier Elementer",3,"P",0],
+[2,"22060111D08","Matematika Diskrit",3,"P",0],
+[3,"24000011B05","Bahasa Inggris Umum",3,"U",0],
+[3,"24000011B10","Studi al-Qur’an dan Hadis",2,"U",0],
+[3,"24000011B11","Studi Fiqih",2,"U",0],
+[3,"22060111D07","Pemrograman Komputer",3,"P",0],
+[3,"22060111D09","Kalkulus Peubah Banyak",4,"P",0],
+[3,"22060111D11","Statistika Elementer",3,"P",0],
+[3,"22060111D13","Pengantar Analisis Real I",3,"P",0],
+[3,"22060111D15","Pengantar Struktur Aljabar I",3,"P",0],
+[4,"24000011B06","Bahasa Inggris Akademik",3,"U",0],
+[4,"22060111D10","Persamaan Diferensial Biasa",3,"P",0],
+[4,"22060111D12","Teori Peluang",3,"P",0],
+[4,"22060111D14","Pengantar Analisis Real II",3,"P",0],
+[4,"22060111D16","Pengantar Struktur Aljabar II",3,"P",0],
+[4,"22060111D18","Fungsi Kompleks",3,"P",0],
+[5,"22060111D17","Pengantar Statistika Matematika",3,"P",0],
+[5,"22060111D19","Analisis Numerik",3,"P",0],
+[5,"22060111D20","Persamaan Diferensial Parsial",3,"P",0],
+[5,"22060111D21","Pemodelan Matematika",3,"P",0],
+[5,"22060111D22","Riset Operasi",3,"P",0],
+[6,"24000011B12","Kuliah Kerja Mahasiswa (KKM)",2,"F",0],
+[6,"22060111D23","Karir dalam Matematika",2,"P",0],
+[6,"22060111D24","Metodologi Penelitian",3,"P",0],
+[7,"22060111C02","PKL",2,"F",0],
+[7,"22060111D25","Seminar Matematika",2,"F",1],
+[7,"22060111D26","Skripsi",6,"F",1],
+[8,"22060111D25","Seminar Matematika",2,"F",1],
+[8,"22060111D26","Skripsi",6,"F",1]],"pilihan":[["22060112E01","Kapita Selekta Aljabar",3,"Aljabar","5"],
+["22060112E02","Logika Fuzzy",3,"Aljabar","4"],
+["22060112E03","Teori Bilangan",3,"Aljabar","4"],
+["22060112E04","Pengantar Teori Graf",3,"Aljabar","4"],
+["22060112E05","Teori Grup Hingga",3,"Aljabar","4"],
+["22060112E06","Aljabar Linier Lanjut",3,"Aljabar","5"],
+["22060112E07","Komputasi Graf",3,"Aljabar","5"],
+["22060112E08","Kriptografi",3,"Aljabar","5"],
+["22060112E09","Teori Pengkodean",3,"Aljabar","5"],
+["22060112E10","Aljabar Komputer",3,"Aljabar","6"],
+["22060112E11","Pemrograman Kriptografi",3,"Aljabar","6"],
+["22060112E12","Pengantar Teori Modul",3,"Aljabar","6"],
+["22060112E13","Pengantar Teori Representasi",3,"Aljabar","6"],
+["22060112E14","Pengantar Teori Latis",3,"Aljabar","6"],
+["22060112E21","Kapita Selekta Analisis",3,"Analisis","5"],
+["22060112E22","Analisis Vektor",3,"Analisis","4"],
+["22060112E23","Pengantar Ruang Barisan",3,"Analisis","4"],
+["22060112E24","Pengantar Topologi",3,"Analisis","4"],
+["22060112E25","Pengantar Analisis Fungsional",3,"Analisis","5"],
+["22060112E26","Pengantar Teori Operator",3,"Analisis","5"],
+["22060112E27","Teori Ukuran",3,"Analisis","5"],
+["22060112E28","Teori Integral",3,"Analisis","5"],
+["22060112E29","Pengantar Teori Fraktal",3,"Analisis","6"],
+["22060112E30","Kalkulus Beda Hingga",3,"Analisis","6"],
+["22060112E31","Ruang Lebesgue",3,"Analisis","6"],
+["22060112E32","Pengantar Ruang Metrik",3,"Analisis","6"],
+["22060112E33","Transformasi Fourier",3,"Analisis","6"],
+["22060112E41","Kapita Selekta Komputasi",3,"Komputasi","5"],
+["22060112E42","Desain dan Analisis Algoritma",3,"Komputasi","4"],
+["22060112E43","Struktur Data",3,"Komputasi","4"],
+["22060112E44","Kecerdasan Buatan",3,"Komputasi","5"],
+["22060112E45","Pemrograman Web",3,"Komputasi","5"],
+["22060112E46","Basis Data",3,"Komputasi","5"],
+["22060112E47","Machine Learning",3,"Komputasi","6"],
+["22060112E48","Data Mining",3,"Komputasi","6"],
+["22060112E49","Pengolahan Citra dan Pengenalan Pola",3,"Komputasi","6"],
+["22060112E61","Kapita Selekta Statistik",3,"Statistika dan Aktuaria","5"],
+["22060112E62","Analisis Data Sains",3,"Statistika dan Aktuaria","5"],
+["22060112E63","Analisis Multivariat",3,"Statistika dan Aktuaria","6"],
+["22060112E64","Analisis Regresi Terapan",3,"Statistika dan Aktuaria","6"],
+["22060112E65","Komputasi Statistik",3,"Statistika dan Aktuaria","5"],
+["22060112E66","Metode Survey Sampling",3,"Statistika dan Aktuaria","4"],
+["22060112E67","Pengantar Rancangan Percobaan",3,"Statistika dan Aktuaria","4"],
+["22060112E68","Pengendalian Kualitas Statistik",3,"Statistika dan Aktuaria","6"],
+["22060112E69","Pengantar Proses Stokastik",3,"Statistika dan Aktuaria","5"],
+["22060112E70","Riset Sosial",3,"Statistika dan Aktuaria","5"],
+["22060112E71","Time Series",3,"Statistika dan Aktuaria","6"],
+["22060112E72","Kapita Selekta Aktuaria",3,"Statistika dan Aktuaria","5"],
+["22060112E73","Aktuaria",3,"Statistika dan Aktuaria","5"],
+["22060112E74","Ekonometri",3,"Statistika dan Aktuaria","4"],
+["22060112E75","Matematika Asuransi dan Industri",3,"Statistika dan Aktuaria","6"],
+["22060112E76","Matematika Ekonomi",3,"Statistika dan Aktuaria","5"],
+["22060112E77","Matematika Keuangan",3,"Statistika dan Aktuaria","5"],
+["22060112E78","Pengantar Manajemen Investasi",3,"Statistika dan Aktuaria","6"],
+["22060112E79","Pengantar Teori Risiko",3,"Statistika dan Aktuaria","6"],
+["22060112E81","Kapita Selekta Terapan",3,"Terapan","5"],
+["22060112E82","Simulasi dan Komputasi Matematika",3,"Terapan","4"],
+["22060112E83","Fungsi Khusus",3,"Terapan","5"],
+["22060112E84","Sistem Dinamik",3,"Terapan","5"],
+["22060112E85","Pengantar Teori Gelombang",3,"Terapan","5"],
+["22060112E86","Masalah Syarat Batas",3,"Terapan","6"],
+["22060112E87","Matematika Biologi",3,"Terapan","4"],
+["22060112E88","Persamaan Diferensial Parsial Numerik",3,"Terapan","6"],
+["22060112E89","Pengantar Teori Optimasi",3,"Terapan","6"],
+["22060112E90","Riset Operasi Lanjut",3,"Terapan","6"],
+["22060112F01","Entrepreneurship",3,"MBKM","7"],
+["22060112F02","Pengantar Olimpiade Matematika SMA",3,"MBKM","7"],
+["22060112F03","MBKM 1",3,"MBKM","7"],
+["22060112F04","MBKM 2",3,"MBKM","7"],
+["22060112F05","MBKM 3",3,"MBKM","7"]]}},"rancangan":{"22060112E03":4,"22060112E22":4,"22060112E23":4,"22060112E24":4,"22060112E42":4,"22060112E43":4,"22060112E66":4,"22060112E67":4,"22060112E74":4,"22060112E82":4,"22060112E87":4,"22060112E06":5,"22060112E07":5,"22060112E08":5,"22060112E09":5,"22060112E25":5,"22060112E26":5,"22060112E27":5,"22060112E28":5,"22060112E44":5,"22060112E45":5,"22060112E46":5,"22060112E62":5,"22060112E65":5,"22060112E69":5,"22060112E70":5,"22060112E73":5,"22060112E76":5,"22060112E77":5,"22060112E83":5,"22060112E84":5,"22060112E85":5,"22060112E01":6,"22060112E02":6,"22060112E04":6,"22060112E10":6,"22060112E11":6,"22060112E12":6,"22060112E13":6,"22060112E14":6,"22060112E21":6,"22060112E29":6,"22060112E30":6,"22060112E31":6,"22060112E32":6,"22060112E33":6,"22060112E41":6,"22060112E47":6,"22060112E48":6,"22060112E49":6,"22060112E61":6,"22060112E63":6,"22060112E64":6,"22060112E68":6,"22060112E71":6,"22060112E72":6,"22060112E75":6,"22060112E78":6,"22060112E79":6,"22060112E81":6,"22060112E86":6,"22060112E88":6,"22060112E89":6,"22060112E90":6,"22060112F01":7,"22060112F02":7,"22060112F03":7,"22060112F04":7,"22060112F05":7}};
+const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),KEY='penataan-mk-v2',AK=[2026,2025,2024,2023],SM=[1,2,3,4,5,6,7,8];
+const baca=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},tulis=(k,x)=>{try{localStorage.setItem(k,JSON.stringify(x))}catch{}};
+let S=baca(KEY),riwayat=[],ambil=null,jam,L=baca('penataan-lihat')||'aktif';
+if(L!='aktif'&&!DATA.angkatan[L])L='aktif';
+const milik=(s,l=L)=>l=='aktif'?2026-Math.floor((s-1)/2):+l;
+if(!S){S={};const o=baca('penataan-mk-v1')||{},pindah=(a,b)=>{for(const s in b||{})for(const k of b[s]){const t=S[a(+s)]||(S[a(+s)]={});if(!Object.values(t).flat().includes(k))(t[s]||(t[s]=[])).push(k)}};
+ pindah(s=>milik(s,'aktif'),o.aktif);pindah(()=>2025,o.geser);pindah(()=>2026,o['2026']);pindah(()=>2024,o['2022'])}
+const A=a=>DATA.angkatan[a],pil=()=>A(L=='aktif'?2024:L).pilihan,cari=(k,a)=>A(a).pilihan.find(x=>x[0]==k);
+const isi=(s,l=L)=>((S[milik(s,l)]||{})[s]||[]).filter(k=>cari(k,milik(s,l)));
+const letak=k=>SM.find(s=>isi(s).includes(k))||0,boleh=s=>L!='aktif'||s>2;
+const kini=(()=>{const d=new Date,m=d.getMonth()+1,y=d.getFullYear();return m>=8?y*2:m==1?(y-1)*2:(y-1)*2+1})();
+const waktu=(a,s)=>a*2+s-1,tulisW=t=>Math.floor(t/2)+'-0'+(t%2+1);
+const kabar=t=>{$('kabar').textContent=t;clearTimeout(jam);jam=setTimeout(()=>$('kabar').textContent='',3500)};
+const simpan=()=>tulis(KEY,S),catat=()=>{riwayat.push(JSON.stringify(S));if(riwayat.length>100)riwayat.shift()};
+const buang=(a,k,s)=>{const b=S[a]||{};for(const i in b)if(!s||i==s)b[i]=b[i].filter(x=>x!=k)};
+function taruh(k,s,sebelum){
+ if(s&&!boleh(s))return kabar('Semester '+s+' memakai Kurikulum 2026, sedangkan MK ini berkode 22.');
+ if(sebelum==k)return;const lama=letak(k);if(!s&&!lama)return;
+ $('kabar').textContent='';catat();if(lama)buang(milik(lama),k,lama);
+ if(s){const a=milik(s);buang(a,k);const b=S[a]||(S[a]={}),l=b[s]||(b[s]=[]),i=sebelum?l.indexOf(sebelum):-1;l.splice(i<0?l.length:i,0,k)}
+ simpan();gambar()}
+const PM=[...new Set(A(2024).pilihan.map(x=>x[3]))];
+/* Semester bawaan: rancangan tahun ini bila ada, selain itu katalog angkatan tersebut. */
+const bawaan=(x,a)=>{const s=DATA.rancangan[x[0]];return s&&milik(s,'aktif')==a?s:parseInt(x[4])};
+const ada=(a,k)=>Object.values(S[a]||{}).some(l=>l.includes(k));
+const masuk=(x,a,s)=>{const b=S[a]||(S[a]={});(b[s]||(b[s]=[])).push(x[0])};
+function siapkan(){const p=$('pem').value,z=S.siap||(S.siap={});for(const m of p?[p]:PM)if(!z[m]){z[m]=1;for(const a of AK)for(const x of A(a).pilihan)if(x[3]==m&&!ada(a,x[0]))masuk(x,a,bawaan(x,a))}simpan()}
+const lihat=(s,l=L)=>{const p=$('pem').value;return isi(s,l).map(k=>cari(k,milik(s,l))).filter(x=>!p||x[3]==p)};
+const ambilN=(n,j)=>j?Math.min(n,j):n;
+const tampil=()=>{const r=$('per').value;return SM.filter(s=>r===''||s%2==r)};
+const tekan=i=>$(i).getAttribute('aria-pressed')=='true';
+function gambar(){
+ siapkan();
+ const ring=tekan('ringkas'),p=$('pem').value,q=$('cari').value.trim().toLowerCase();
+ $('lihat').innerHTML=['aktif',...AK].map(x=>`<button type="button" data-l="${x}" aria-pressed="${x==L}">${x=='aktif'?'Tahun 2026/2027':'Angkatan '+x}</button>`).join('');
+ $('papan').innerHTML=tampil().map(s=>{
+  const a=milik(s),W=A(a).wajib.filter(x=>x[0]==s),I=lihat(s),j=A(a).jatah[s]||0,t=waktu(a,s),sw=W.reduce((n,x)=>n+x[3],0),sp=I.slice(0,ambilN(I.length,j)).reduce((n,x)=>n+x[2],0);
+  const st=t<kini?['','Selesai']:t==kini?['now','Berjalan']:t==kini+1?['next','Berikutnya']:null;
+  const w=ring?(W.length?`<li class="p"><span class="t">${W.length} mata kuliah wajib</span><b>${sw}</b></li>`:''):W.map(x=>`<li class="${x[4].toLowerCase()}" title="${x[1]}"><span class="t">${esc(x[2])}<small class="kd">${x[1]}</small></span>${x[5]?'<span class="opsi">7 atau 8</span>':''}<b>${x[3]}</b></li>`).join('');
+  const kartu=x=>`<li class="e" draggable="true" data-k="${x[0]}" title="${x[0]}"><span class="t">${esc(x[1])}<small class="kd">${x[0]}</small></span>${x[4].split(',').includes(String(s))?'':`<span class="asal">smt ${x[4]}</span>`}<button type="button" data-x="${x[0]}" aria-label="Keluarkan ${esc(x[1])}">×</button><b>${x[2]}</b></li>`,e=p?I.map(kartu).join(''):PM.map(m=>{const l=I.filter(x=>x[3]==m);return l.length?`<li class="jd">${m}</li>`+l.map(kartu).join(''):''}).join('');
+  return `<section class="sem ${boleh(s)?'bisa':'tolak'} ${st?st[0]:''}" data-s="${s}"><header><h2>Semester ${s}${st?`<span class="st ${st[0]}">${st[1]}</span>`:''}</h2><span class="ak">Angkatan ${a}</span><p><span>${A(a).kur}</span><span>${tulisW(t)}</span></p></header><ul>${w}${e}${'<li class="k0">Taruh MK pilihan</li>'.repeat(Math.max(0,j-I.length))}</ul><footer>${j||I.length?`<small>${I.length>j?`${I.length} ditawarkan${j?`, ambil ${j}`:''}`:`${I.length} dari ${j} pilihan`}</small>`:''}<span>Total ${sw+sp} SKS</span></footer></section>`}).join('');
+ const warna='<span class="w" style="--c:var(--u)">Wajib nasional dan universitas</span><span class="w" style="--c:var(--f)">Fakultas, KKM, dan tugas akhir</span><span class="w" style="--c:var(--p)">Wajib matematika</span><span class="w" style="--c:var(--e)">Pilihan</span>';
+ if(L=='aktif')$('info').innerHTML=`<span>Satu tahun akademik, semua angkatan</span>${warna}`;
+ else{const a=A(L),u=Object.values(Object.fromEntries(a.wajib.map(x=>[x[1],x[3]]))),sw=u.reduce((n,x)=>n+x,0),I=SM.flatMap(s=>lihat(s)),j=Object.values(a.jatah).reduce((n,x)=>n+x,0),nm=SM.reduce((n,s)=>n+ambilN(lihat(s).length,a.jatah[s]||0),0),sp=nm*3,s=kini-L*2+1;
+  $('info').innerHTML=`<span><b>${a.kur}</b>${s>0&&s<9?`, sekarang semester ${s}`:''}</span><span><b>${sw} SKS</b> wajib (${u.length} MK)</span><span><b>${sp} SKS</b> pilihan (${nm} dari ${j} slot, ${I.length} MK ditawarkan)</span><span><b>${sw+sp} SKS</b> seluruhnya</span>${warna}`}
+ const P=pil().filter(x=>!p||x[3]==p),B=P.filter(x=>!letak(x[0]));
+ $('sisa').textContent=`${B.length} dari ${P.length} belum ditempatkan`;
+ $('daftar').innerHTML=B.filter(x=>!q||(x[1]+' '+x[0]).toLowerCase().includes(q)).sort((a,b)=>parseInt(a[4])-parseInt(b[4])||(a[0]<b[0]?-1:1)).map(x=>`<button type="button" class="mk" draggable="true" data-k="${x[0]}" title="${x[0]}"><span>${esc(x[1])}<small class="kd">${x[0]}</small></span><i>smt ${x[4]}</i></button>`).join('')||`<div>${B.length?'Tidak ada yang cocok.':'Semua sudah ada di papan. Tarik ke sini untuk mengeluarkan.'}</div>`;
+ $('urung').disabled=!riwayat.length;$('kosong').disabled=!tampil().some(s=>lihat(s).length)}
+const lepas=()=>{ambil=null;document.body.classList.remove('seret','pilih');document.querySelectorAll('.atas,.sela,.aktif').forEach(e=>e.classList.remove('atas','sela','aktif'))};
+document.addEventListener('dragstart',e=>{const m=e.target.closest?.('[data-k]');if(!m)return;lepas();ambil=m.dataset.k;e.dataTransfer.setData('text/plain',ambil);e.dataTransfer.effectAllowed='move';setTimeout(()=>ambil&&document.body.classList.add('seret'))});
+document.addEventListener('dragover',e=>{if(!ambil||!e.target.closest)return;const s=e.target.closest('.sem'),r=e.target.closest('#rak');document.querySelectorAll('.atas,.sela').forEach(x=>x.classList.remove('atas','sela'));
+ if(!s&&!r)return;e.preventDefault();if(r)return r.classList.add('atas');if(boleh(+s.dataset.s)){s.classList.add('atas');e.target.closest('.e')?.classList.add('sela')}});
+document.addEventListener('drop',e=>{if(!ambil)return;const s=e.target.closest('.sem'),r=e.target.closest('#rak'),k=ambil,b=e.target.closest('.e')?.dataset.k;if(!s&&!r)return;e.preventDefault();lepas();taruh(k,s?+s.dataset.s:0,b)});
+document.addEventListener('dragend',lepas);
+document.addEventListener('click',e=>{const l=e.target.closest('[data-l]'),x=e.target.closest('[data-x]'),m=e.target.closest('[data-k]'),s=e.target.closest('.sem');
+ if(l){lepas();L=l.dataset.l;tulis('penataan-lihat',L);return gambar()}
+ if(x){lepas();return taruh(x.dataset.x,0)}
+ if(ambil&&s){const k=ambil;lepas();return taruh(k,+s.dataset.s)}
+ if(m){const k=m.dataset.k,sama=ambil==k;lepas();if(!sama){ambil=k;m.classList.add('aktif');document.body.classList.add('pilih');kabar('Klik semester tujuan untuk '+pil().find(y=>y[0]==k)[1]+'.')}return}
+ lepas()});
+document.addEventListener('keydown',e=>{if(e.key=='Escape')lepas();if((e.ctrlKey||e.metaKey)&&e.key=='z'&&e.target.tagName!='INPUT'){e.preventDefault();$('urung').click()}});
+$('per').onchange=$('pem').onchange=$('cari').oninput=gambar;
+$('ringkas').onclick=()=>{$('ringkas').setAttribute('aria-pressed',!tekan('ringkas'));gambar()};
+$('kode').onclick=()=>$('kode').setAttribute('aria-pressed',document.body.classList.toggle('kode'));
+const milikP=k=>{const p=$('pem').value;return !p||A(2024).pilihan.concat(A(2026).pilihan).find(x=>x[0]==k)[3]==p};
+$('isiK').onclick=()=>{catat();const p=$('pem').value,v=L=='aktif'?AK:[+L];for(const a of v)for(const x of A(a).pilihan)if(!p||x[3]==p){buang(a,x[0]);masuk(x,a,bawaan(x,a))}simpan();gambar();kabar(`Sebaran ${p||'semua peminatan'} kembali ke bawaan. Tekan Urungkan untuk membatalkan.`)};
+$('urung').onclick=()=>{if(riwayat.length){S=JSON.parse(riwayat.pop());simpan();gambar()}};
+$('kosong').onclick=()=>{catat();for(const s of tampil())if(S[milik(s)])S[milik(s)][s]=(S[milik(s)][s]||[]).filter(k=>!milikP(k));simpan();gambar();kabar('MK pilihan yang tampil dikosongkan. Tekan Urungkan untuk mengembalikan.')};
+const tema=t=>{document.documentElement.dataset.theme=t;$('tema').setAttribute('aria-pressed',t=='dark');try{localStorage.setItem('sebaran-tema',t)}catch{}};
+$('tema').onclick=()=>tema(document.documentElement.dataset.theme=='dark'?'light':'dark');
+
+/* Berkas .xlsx dibuat langsung di peramban: satu lembar per tampilan. */
+const X=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function zip(F){const T=Array.from({length:256},(_,n)=>{for(let i=0;i<8;i++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n>>>0}),E=new TextEncoder,B=[],C=[];let o=0,cl=0;
+ for(const[n,s]of F){const N=E.encode(n),D=E.encode(s);let c=~0;for(const b of D)c=T[(c^b)&255]^(c>>>8);c=~c>>>0;
+  const h=(sig,x)=>{const v=new DataView(new ArrayBuffer(x?46:30));let i=0;const w=(k,z)=>{z==4?v.setUint32(i,k,true):v.setUint16(i,k,true);i+=z};w(sig,4);if(x)w(20,2);w(20,2);w(2048,2);w(0,2);w(0,2);w(0x5C21,2);w(c,4);w(D.length,4);w(D.length,4);w(N.length,2);w(0,2);if(x){w(0,2);w(0,2);w(0,2);w(0,4);w(o,4)}return new Uint8Array(v.buffer)};
+  const c2=h(0x02014b50,1);B.push(h(0x04034b50,0),N,D);C.push(c2,N);cl+=46+N.length;o+=30+N.length+D.length}
+ const v=new DataView(new ArrayBuffer(22));v.setUint32(0,0x06054b50,true);v.setUint16(8,F.length,true);v.setUint16(10,F.length,true);v.setUint32(12,cl,true);v.setUint32(16,o,true);return new Blob([...B,...C,v.buffer],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+function lembar(l){const G={},M=[],h={1:26};const c=(r,k,v,s)=>{(G[r]||(G[r]={}))[k]=[v,s]};
+ c(1,0,(l=='aktif'?'Tahun akademik 2026/2027':`Angkatan ${l} (${A(l).kur})`)+'  |  Pilihan: '+($('pem').value||'semua peminatan'),1);let r=3;
+ for(const s0 of[1,3,5,7]){let maks=0;for(const g of[0,1]){const s=s0+g,a=milik(s,l),k=g*6,W=A(a).wajib.filter(x=>x[0]==s).map(x=>[x[1],x[2],x[3],/A\d\d$/.test(x[1])?'Wajib nasional':/B\d\d$/.test(x[1])?'Wajib universitas':/C\d\d$/.test(x[1])?'Wajib fakultas':'Wajib prodi',{U:4,F:5,P:13}[x[4]]]),I=lihat(s,l).map(x=>[x[0],x[1],x[2],x[3]=='MBKM'?'MBKM':'Pilihan '+x[3],6]),R=[...W,...I],na=ambilN(I.length,A(a).jatah[s]||0);
+  for(let i=0;i<5;i++)c(r,k+i,i?'':`Semester ${s}  |  ${l=='aktif'?`Angkatan ${a}  |  ${A(a).kur}  |  `:''}${tulisW(waktu(a,s))}`,2);M.push([r,k,r,k+4]);
+  ['No','Kode','Nama Mata Kuliah','SKS','Kelompok'].forEach((t,i)=>c(r+1,k+i,t,3));
+  R.forEach((x,i)=>{const b=r+2+i,z=x[4],zt=z==13?14:z+4;c(b,k,i+1,zt);c(b,k+1,x[0],z);c(b,k+2,x[1],z);c(b,k+3,x[2],zt);c(b,k+4,x[3],z)});
+  const e=r+2+R.length,H=String.fromCharCode(65+k+3);for(let i=0;i<5;i++)c(e,k+i,i==2?`SKS Total${na?` (wajib + ${na} pilihan)`:''}`:'',7);c(e,k+3,{f:`SUM(${H}${r+2}:${H}${r+1+W.length})${na?`+${na}*3`:''}`,v:W.reduce((n,x)=>n+x[2],0)+na*3},12);maks=Math.max(maks,R.length)}
+  r+=maks+4}
+ const nm=(r,k)=>String.fromCharCode(65+k)+r;
+ return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView showGridLines="0" workbookViewId="0"${l==L?' tabSelected="1"':''}/></sheetViews><sheetFormatPr defaultRowHeight="18" customHeight="1"/><cols>${[5,15,38,7,30,4,5,15,38,7,30].map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${Object.keys(G).map(Number).sort((a,b)=>a-b).map(r=>`<row r="${r}" ht="${h[r]||18}" customHeight="1">${Object.keys(G[r]).map(Number).sort((a,b)=>a-b).map(k=>{const[v,s]=G[r][k],R=`r="${nm(r,k)}" s="${s}"`;return v===''?`<c ${R}/>`:typeof v=='number'?`<c ${R}><v>${v}</v></c>`:v.f?`<c ${R}><f>${v.f}</f><v>${v.v}</v></c>`:`<c ${R} t="inlineStr"><is><t xml:space="preserve">${X(v)}</t></is></c>`}).join('')}</row>`).join('')}</sheetData><mergeCells count="${M.length}">${M.map(m=>`<mergeCell ref="${nm(m[0],m[1])}:${nm(m[2],m[3])}"/>`).join('')}</mergeCells><pageMargins left="0.4" right="0.4" top="0.4" bottom="0.4" header="0.2" footer="0.2"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="1"/></worksheet>`}
+function berkas(){const V=['aktif',...AK],N=V.map(l=>l=='aktif'?'2026-2027':'Angkatan '+l),I='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',O='http://schemas.openxmlformats.org/',f=(b,z,w)=>`<font>${b?'<b/>':''}<sz val="${z}"/><color rgb="FF${w}"/><name val="Segoe UI"/><family val="2"/></font>`,xf=(o,l,b,t)=>`<xf numFmtId="0" fontId="${o}" fillId="${l}" borderId="${b}" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center"${t?' horizontal="center"':''}/></xf>`;
+ const gaya=`${I}<styleSheet xmlns="${O}spreadsheetml/2006/main"><fonts count="5">${f(0,10,'1D2B3E')+f(1,15,'1D2B3E')+f(1,11,'FFFFFF')+f(1,10,'5D6D82')+f(1,10,'1D2B3E')}</fonts><fills count="9"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>${['0F766E','EEF2F7','DEF3F0','FDEEB4','E6E8FC','E9EDF3','F9D2D2'].map(w=>`<fill><patternFill patternType="solid"><fgColor rgb="FF${w}"/><bgColor indexed="64"/></patternFill></fill>`).join('')}</fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left/><right/><top/><bottom style="thin"><color rgb="FFFFFFFF"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="15">${[xf(0,0,0),xf(1,0,0),xf(2,2,0),xf(3,3,0),xf(0,4,1),xf(0,5,1),xf(0,6,1),xf(4,7,0),xf(0,4,1,1),xf(0,5,1,1),xf(0,6,1,1),xf(4,7,0,1),xf(4,7,0,1),xf(0,8,1),xf(0,8,1,1)].join('')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+ return zip([['[Content_Types].xml',`${I}<Types xmlns="${O}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${V.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`],
+ ['_rels/.rels',`${I}<Relationships xmlns="${O}package/2006/relationships"><Relationship Id="rId1" Type="${O}officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+ ['xl/workbook.xml',`${I}<workbook xmlns="${O}spreadsheetml/2006/main" xmlns:r="${O}officeDocument/2006/relationships"><bookViews><workbookView activeTab="${Math.max(0,V.findIndex(x=>x==L))}"/></bookViews><sheets>${N.map((n,i)=>`<sheet name="${n}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`],
+ ['xl/_rels/workbook.xml.rels',`${I}<Relationships xmlns="${O}package/2006/relationships">${V.map((_,i)=>`<Relationship Id="rId${i+1}" Type="${O}officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId9" Type="${O}officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+ ['xl/styles.xml',gaya],...V.map((l,i)=>[`xl/worksheets/sheet${i+1}.xml`,lembar(l)])])}
+$('xlsx').onclick=()=>{const a=document.createElement('a'),u=URL.createObjectURL(berkas());a.href=u;a.download=`Penataan MK 2026-2027 ${$('pem').value||'Semua Peminatan'}.xlsx`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);kabar('Berkas Excel diunduh: satu lembar per tampilan.')};
+try{if(localStorage.getItem('sebaran-tema')=='dark')tema('dark')}catch{}
+simpan();gambar()}
+</script>
+</body>
+</html>
