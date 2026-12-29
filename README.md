@@ -12,4 +12,4 @@ Menu: <https://aryafilan.github.io/publik/>
 | Visualisasi Disertasi | <https://aryafilan.github.io/visualisasi-disertasi/> | Umum (repo sendiri) |
 | Riwayat Gagasan Disertasi | <https://aryafilan.github.io/visualisasi-disertasi/riwayat.html> | Umum (repo sendiri) |
 
-Untuk menambah halaman, buat satu folder berisi `index.html`, lalu tambahkan kartunya di `index.html` utama dan satu baris di tabel ini.
+Untuk menambah halaman, buat satu folder berisi `index.html`, lalu tambahkan pemberhentiannya di jalur yang sesuai (Perkuliahan, Riset, atau Disertasi) pada `index.html` utama dan satu baris di tabel ini.

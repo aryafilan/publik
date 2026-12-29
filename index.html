@@ -1,74 +1,54 @@
 <!doctype html>
-<html lang="id" data-theme="light">
+<html lang="id">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Menu halaman publik Animathics Academy: sebaran mata kuliah, perwalian, ide riset, ide riset S1, visualisasi disertasi, dan riwayat gagasan disertasi.">
-<title>Animathics Academy</title>
+<meta name="theme-color" content="#a8713f">
+<meta name="description" content="Halaman publik: sebaran mata kuliah, perwalian, ide riset, ide riset S1, visualisasi disertasi, dan riwayat gagasan disertasi.">
+<title>Halaman Publik</title>
+<link rel="preload" href="font/patrick-hand.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{color-scheme:light;--ink:#1d2b3e;--muted:#5d6d82;--blue:#2f62a8;--paper:#f0f4f9;--card:#fff;--line:#dbe3ed;--teal:#0f766e;--teal2:#def3f0;--ungu:#4348b5;--ungu2:#e6e8fc;--emas:#8a5a0b;--emas2:#fbefd6;--biru:#2f62a8;--biru2:#e1ecfa;--mawar:#a93561;--mawar2:#fbe4ec;--hijau:#3f7424;--hijau2:#e5f3dc;--bay:0 1px 2px #1d2b3e12,0 4px 14px #1d2b3e0d;--bay2:0 2px 4px #1d2b3e14,0 12px 28px #1d2b3e1f;font:15px/1.45 "Segoe UI",system-ui,-apple-system,sans-serif}
-:root[data-theme=dark]{color-scheme:dark;--ink:#e8ebf0;--muted:#a3adbb;--blue:#8db8ee;--paper:#14171c;--card:#1d2127;--line:#313843;--teal:#7fd8cd;--teal2:#173734;--ungu:#b9bdfa;--ungu2:#2a2d50;--emas:#e8c27a;--emas2:#3a2f18;--biru:#8db8ee;--biru2:#1f3047;--mawar:#f2a3bf;--mawar2:#42202d;--hijau:#a9d78c;--hijau2:#23351a;--bay:none;--bay2:0 0 0 1px #4a5464}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink)}
-:focus-visible{outline:2px solid #d0a23c;outline-offset:3px}
-.wrap{width:min(1080px,100% - 32px);margin:auto}
-header{display:flex;align-items:center;gap:10px;padding:14px 0}
-.logo{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#285a98;color:#fff;font-size:1.2rem;line-height:1}
-h1{font-size:1.12rem;letter-spacing:-.01em;margin:0;flex:1}
-#tema{font:inherit;font-size:.88rem;font-weight:600;color:inherit;height:34px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:var(--card);cursor:pointer}
-#tema:hover{border-color:var(--blue)}
-#menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr));gap:14px;padding:6px 0 28px}
-.k{display:grid;grid-template-columns:46px minmax(0,1fr) 18px;gap:4px 14px;align-items:center;align-content:start;padding:18px;border-radius:16px;background:var(--card);box-shadow:var(--bay);color:inherit;text-decoration:none;transition:transform .15s,box-shadow .15s}
-.k:hover{transform:translateY(-2px);box-shadow:var(--bay2)}
-.i{display:grid;place-items:center;width:46px;height:46px;border-radius:13px;background:var(--b);color:var(--w)}
-.k h2{font-size:1.08rem;margin:0;letter-spacing:-.01em}.k small{color:var(--w);font-weight:600;font-size:.82rem}
-.k p{grid-column:1/-1;margin:8px 0 0;color:var(--muted);font-size:.93rem}
-.k>svg{color:var(--muted);transition:transform .15s}.k:hover>svg{transform:translateX(3px);color:var(--w)}
-svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@font-face{font-family:"Patrick Hand";src:url(font/patrick-hand.woff2) format("woff2");font-display:swap}
+body{margin:0}
+a{color:#fbfaf3}a:hover{color:#fbfaf3}
+a:focus-visible{outline:3px dashed #ffe184;outline-offset:8px}
+.jalur{display:flex}
+.st{position:relative;flex:1 1 0;padding-top:42px;text-decoration:none}
+.bar{position:absolute;left:0;top:6px;height:14px;width:100%;background:currentColor;filter:url(#kapur)}
+.dot{position:absolute;left:-1px;top:-4px;width:34px;height:34px;box-sizing:border-box;border-radius:50%;background:#234a3f}
+.dot::before{content:"";position:absolute;inset:0;border:5px solid #fbfaf3;border-radius:50%;filter:url(#kapur)}
+a:hover .dot{background:currentColor}
+a:hover h3{text-decoration:underline wavy 2px;text-underline-offset:6px}
+@media(max-width:900px){.jalur{flex-direction:column}.st{padding:0 0 30px 50px;flex:none}.bar{left:9px;top:0;width:14px;height:100%}.dot{top:0}.nama{padding-left:14px!important;flex:none!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header><span class="logo" aria-hidden="true">∴</span><h1>Animathics Academy</h1><button id="tema" type="button">Mode gelap</button></header>
-<main id="menu">
-<!-- Untuk menambah halaman, salin satu blok <a class="k"> lalu ganti alamat, ikon, judul dan uraiannya. -->
-<a class="k" href="sebaran-mk/" style="--w:var(--teal);--b:var(--teal2)">
-<span class="i"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7.5" height="7" rx="1.5"/><rect x="13.5" y="4" width="7.5" height="7" rx="1.5"/><rect x="3" y="14" width="7.5" height="7" rx="1.5"/><path d="M17.2 14v7M13.7 17.5h7"/></svg></span>
-<span><h2>Sebaran MK</h2><small>Terbuka untuk umum</small></span>
-<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-<p>Mata kuliah tiap semester dan angkatan, sebaran tiap peminatan, serta penataan MK pilihan dengan tarik dan taruh.</p></a>
-<a class="k" href="perwalian/" style="--w:var(--ungu);--b:var(--ungu2)">
-<span class="i"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.4-3.8 3-6 6.500-6 1.400 0 2.700.4 3.700 1"/><rect x="14.500" y="15.500" width="7" height="5.500" rx="1.200"/><path d="M16 15.500V14a2 2 0 0 1 4 0v1.500"/></svg></span>
-<span><h2>Perwalian</h2><small>Perlu kode dosen</small></span>
-<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-<p>Dashboard perwalian akademik. Datanya terenkripsi dan hanya terbuka dengan kode akses.</p></a>
-<a class="k" href="https://aryafilan.github.io/ide-riset/" style="--w:var(--emas);--b:var(--emas2)">
-<span class="i"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="17.5" r="2.5"/><circle cx="12" cy="5.5" r="2.5"/><circle cx="18.5" cy="17.5" r="2.5"/><path d="M6.7 15.3l4.1-7.6M13.2 7.7l4.1 7.6M8 17.5h8"/></svg></span>
-<span><h2>Ide Riset</h2><small>Terbuka untuk umum</small></span>
-<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-<p>Agenda riset teori graf, kombinatorika, optimasi, dan fuzzy.</p></a>
-<a class="k" href="https://aryafilan.github.io/ide-riset-s1/" style="--w:var(--biru);--b:var(--biru2)">
-<span class="i"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5V16c1.5 1.4 3.3 2 5.5 2s4-.6 5.5-2v-4.5M21.5 9.5V15"/></svg></span>
-<span><h2>Ide Riset S1</h2><small>Terbuka untuk umum</small></span>
-<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-<p>Bank ide skripsi matematika S1.</p></a>
-<a class="k" href="https://aryafilan.github.io/visualisasi-disertasi/" style="--w:var(--mawar);--b:var(--mawar2)">
-<span class="i"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="4.5" cy="12" r="2"/><circle cx="19.5" cy="12" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="12" cy="19" r="2"/><path d="M6 10.6 10.5 6.4M13.5 6.4 18 10.6M6 13.4l4.5 4.2M13.5 17.6l4.5-4.2M6.5 12h11"/></svg></span>
-<span><h2>Visualisasi Disertasi</h2><small>Terbuka untuk umum</small></span>
-<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-<p>64 visualisasi interaktif tentang konektivitas multilintasan max-product pada graf fuzzy.</p></a>
-<a class="k" href="https://aryafilan.github.io/visualisasi-disertasi/riwayat.html" style="--w:var(--hijau);--b:var(--hijau2)">
-<span class="i"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 4v4.5H8M12 7.5V12l3 2"/></svg></span>
-<span><h2>Riwayat Gagasan Disertasi</h2><small>Terbuka untuk umum</small></span>
-<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-<p>Perjalanan setiap gagasan, dari dugaan dan pengujian sampai terbukti atau gugur.</p></a>
-</main>
+<main style="min-height: 100vh; box-sizing: border-box; background: #234a3f; color: #fbfaf3; font-family: 'Patrick Hand', cursive; border: 18px solid #a8713f; border-bottom-width: 32px; padding: 40px clamp(14px, 4.5vw, 60px) 48px">
+<svg width="0" height="0" aria-hidden="true" style="position: absolute"><filter id="kapur" x="-10%" y="-60%" width="120%" height="220%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="3" result="g"/><feDisplacementMap in="SourceGraphic" in2="g" scale="5" result="s"/><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="8" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 5 0 0 -1.2" result="m"/><feComposite in="s" in2="m" operator="in"/></filter></svg>
+<div style="max-width: 1120px; margin: 0 auto">
+<h1 style="margin: 0; font-size: clamp(46px, 6vw, 76px); line-height: 1; font-weight: 400">Halaman Publik</h1>
+<p style="margin: 12px 0 46px; font-size: 25px; line-height: 1.35; color: #dfe8e0">Tiga jalur, enam halaman. Pilih tempat turunmu.</p>
+<div style="display: grid; grid-template-columns: 40px minmax(0, 1fr)">
+<div aria-hidden="true" style="grid-row: 1 / 4; box-sizing: border-box; border: 5px solid #fbfaf3; border-radius: 20px; margin: 0 0 100px; filter: url(#kapur)"></div>
+<!-- Satu jalur per <section>. Untuk menambah halaman, salin satu blok 
+<a class="st"> di jalurnya. Garis (span class="bar") dipakai semua pemberhentian kecuali yang terakhir. -->
+<section class="jalur" style="color: #8ecdf5; grid-column: 2; padding: 12px 0 50px">
+<div class="st nama" style="flex: 0 0 200px"><span class="bar"></span><h2 style="display: inline-block; margin: 0 0 0 22px; font-size: 27px; line-height: 1.1; font-weight: 400; color: #8ecdf5">Perkuliahan</h2></div>
+<a class="st" href="sebaran-mk/" style="color: #8ecdf5"><span class="bar"></span><span class="dot"></span><h3 style="margin: 0; font-size: 32px; line-height: 1.1; font-weight: 400; color: #fbfaf3">Sebaran MK</h3><p style="margin: 6px 0 0; max-width: 350px; font-size: 20px; line-height: 1.35; color: #dfe8e0">Mata kuliah tiap semester dan angkatan, sebaran tiap peminatan, serta penataan MK pilihan.</p></a>
+<a class="st" href="perwalian/" style="color: #8ecdf5"><span class="dot"></span><h3 style="margin: 0; font-size: 32px; line-height: 1.1; font-weight: 400; color: #fbfaf3">Perwalian</h3><p style="margin: 6px 0 0; max-width: 350px; font-size: 20px; line-height: 1.35; color: #dfe8e0">Dashboard perwalian akademik. <span style="color: #ffe184">Perlu kode dosen.</span></p></a>
+</section>
+<section class="jalur" style="color: #ffc078; grid-column: 2; padding: 0px 0 50px">
+<div class="st nama" style="flex: 0 0 200px"><span class="bar"></span><h2 style="display: inline-block; margin: 0 0 0 22px; font-size: 27px; line-height: 1.1; font-weight: 400; color: #ffc078">Riset</h2></div>
+<a class="st" href="https://aryafilan.github.io/ide-riset/" style="color: #ffc078"><span class="bar"></span><span class="dot"></span><h3 style="margin: 0; font-size: 32px; line-height: 1.1; font-weight: 400; color: #fbfaf3">Ide Riset</h3><p style="margin: 6px 0 0; max-width: 350px; font-size: 20px; line-height: 1.35; color: #dfe8e0">Agenda riset teori graf, kombinatorika, optimasi, dan fuzzy.</p></a>
+<a class="st" href="https://aryafilan.github.io/ide-riset-s1/" style="color: #ffc078"><span class="dot"></span><h3 style="margin: 0; font-size: 32px; line-height: 1.1; font-weight: 400; color: #fbfaf3">Ide Riset S1</h3><p style="margin: 6px 0 0; max-width: 350px; font-size: 20px; line-height: 1.35; color: #dfe8e0">Bank ide skripsi matematika S1.</p></a>
+</section>
+<section class="jalur" style="color: #f7a8c4; grid-column: 2; padding: 0px 0 0px">
+<div class="st nama" style="flex: 0 0 200px"><span class="bar"></span><h2 style="display: inline-block; margin: 0 0 0 22px; font-size: 27px; line-height: 1.1; font-weight: 400; color: #f7a8c4">Disertasi</h2></div>
+<a class="st" href="https://aryafilan.github.io/visualisasi-disertasi/" style="color: #f7a8c4"><span class="bar"></span><span class="dot"></span><h3 style="margin: 0; font-size: 32px; line-height: 1.1; font-weight: 400; color: #fbfaf3">Visualisasi Disertasi</h3><p style="margin: 6px 0 0; max-width: 350px; font-size: 20px; line-height: 1.35; color: #dfe8e0">64 visualisasi interaktif tentang konektivitas multilintasan max-product pada graf fuzzy.</p></a>
+<a class="st" href="https://aryafilan.github.io/visualisasi-disertasi/riwayat.html" style="color: #f7a8c4"><span class="dot"></span><h3 style="margin: 0; font-size: 32px; line-height: 1.1; font-weight: 400; color: #fbfaf3">Riwayat Gagasan Disertasi</h3><p style="margin: 6px 0 0; max-width: 350px; font-size: 20px; line-height: 1.35; color: #dfe8e0">Perjalanan setiap gagasan, dari dugaan dan pengujian sampai terbukti atau gugur.</p></a>
+</section>
 </div>
-<script>{
-const b=document.getElementById('tema'),r=document.documentElement,p=t=>{r.dataset.theme=t;b.textContent=t=='dark'?'Mode terang':'Mode gelap'};
-try{if(localStorage.getItem('sebaran-tema')=='dark')p('dark')}catch{}
-b.onclick=()=>{const t=r.dataset.theme=='dark'?'light':'dark';p(t);try{localStorage.setItem('sebaran-tema',t)}catch{}};
-}</script>
+</div>
+</main>
 </body>
 </html>
