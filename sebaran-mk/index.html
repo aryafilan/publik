@@ -83,7 +83,7 @@ li .t{flex:1}li b{font-weight:600;font-variant-numeric:tabular-nums;font-size:.8
 </div>
 <div id="kabar" role="status"></div>
 <script>{
-const DATA={"angkatan":{"2026":{"kur":"Kurikulum 2026","jatah":{"4":2,"5":2,"6":5,"7":2},"wajib":[[1,"26000011A01","Pancasila",2,"U",0],
+const DATA={"angkatan":{"2026":{"kur":"Kurikulum 2026","jatah":{"4":1,"5":2,"6":5,"7":2},"wajib":[[1,"26000011A01","Pancasila",2,"U",0],
 [1,"26000011B01","Bahasa Arab Umum",2,"U",0],
 [1,"26000011B02","Struktur dan Kosa Kata Arab",2,"U",0],
 [1,"26000011B08","Sejarah Peradaban Islam",2,"U",0],
@@ -576,7 +576,7 @@ function gambar(){
   const st=t<kini?['','Selesai']:t==kini?['now','Berjalan']:t==kini+1?['next','Berikutnya']:null;
   const w=ring?(W.length?`<li class="p"><span class="t">${W.length} mata kuliah wajib</span><b>${sw}</b></li>`:''):W.map(x=>`<li class="${x[4].toLowerCase()}" title="${x[1]}"><span class="t">${esc(x[2])}<small class="kd">${x[1]}</small></span>${x[5]?'<span class="opsi">7 atau 8</span>':''}<b>${x[3]}</b></li>`).join('');
   const kartu=x=>`<li class="e" draggable="true" data-k="${x[0]}" title="${x[0]}"><span class="t">${esc(x[1])}<small class="kd">${x[0]}</small></span>${x[4].split(',').includes(String(s))?'':`<span class="asal">smt ${x[4]}</span>`}<button type="button" data-x="${x[0]}" aria-label="Keluarkan ${esc(x[1])}">×</button><b>${x[2]}</b></li>`,e=p?I.map(kartu).join(''):PM.map(m=>{const l=I.filter(x=>x[3]==m);return l.length?`<li class="jd">${m}</li>`+l.map(kartu).join(''):''}).join('');
-  return `<section class="sem ${boleh(s)?'bisa':'tolak'} ${st?st[0]:''}" data-s="${s}"><header><h2>Semester ${s}${st?`<span class="st ${st[0]}">${st[1]}</span>`:''}</h2><span class="ak">Angkatan ${a}</span><p><span>${A(a).kur}</span><span>${tulisW(t)}</span></p></header><ul>${w}${e}${'<li class="k0">Taruh MK pilihan</li>'.repeat(Math.max(0,j-I.length))}</ul><footer>${j||I.length?`<small>${I.length>j?`${I.length} ditawarkan${j?`, ambil ${j}`:''}`:`${I.length} dari ${j} pilihan`}</small>`:''}<span>Total ${sw+sp} SKS</span></footer></section>`}).join('');
+  return `<section class="sem ${boleh(s)?'bisa':'tolak'} ${st?st[0]:''}" data-s="${s}"><header><h2>Semester ${s}${st?`<span class="st ${st[0]}">${st[1]}</span>`:''}</h2><span class="ak">Angkatan ${a}</span><p><span>${A(a).kur}</span><span>${tulisW(t)}</span></p></header><ul>${w}${e}${'<li class="k0">Taruh MK pilihan</li>'.repeat(Math.max(0,j-I.length))}</ul><footer>${j||I.length?`<small>${I.length} ditawarkan${j?`, ambil ${j}`:''}</small>`:''}<span>Total ${sw+sp} SKS</span></footer></section>`}).join('');
  const warna='<span class="w" style="--c:var(--u)">Wajib nasional dan universitas</span><span class="w" style="--c:var(--f)">Fakultas, KKM, dan tugas akhir</span><span class="w" style="--c:var(--p)">Wajib matematika</span><span class="w" style="--c:var(--e)">Pilihan</span>';
  if(L=='aktif')$('info').innerHTML=`<span>Satu tahun akademik, semua angkatan</span>${warna}`;
  else{const a=A(L),u=Object.values(Object.fromEntries(a.wajib.map(x=>[x[1],x[3]]))),sw=u.reduce((n,x)=>n+x,0),I=SM.flatMap(s=>lihat(s)),j=Object.values(a.jatah).reduce((n,x)=>n+x,0),nm=SM.reduce((n,s)=>n+ambilN(lihat(s).length,a.jatah[s]||0),0),sp=nm*3,s=kini-L*2+1;
