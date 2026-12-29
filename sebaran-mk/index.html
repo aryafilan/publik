@@ -11,7 +11,7 @@
 body{margin:0;background:var(--paper);color:var(--ink)}
 button,select,input{font:inherit;color:inherit}button,select{cursor:pointer}
 :focus-visible{outline:2px solid #d0a23c;outline-offset:1px}
-.wrap{width:min(1680px,100% - 32px);margin:auto}
+.wrap{width:min(1680px,100% - 32px);margin:auto;padding-bottom:18px}
 .atasan{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:12px 0 9px}
 h1{font-size:1.35rem;line-height:1.2;letter-spacing:-.02em;margin:0}
 #lihat{display:flex;flex-wrap:wrap;gap:3px;background:var(--abu);padding:3px;border-radius:10px}
@@ -53,11 +53,10 @@ li .t{flex:1}li b{font-weight:600;font-variant-numeric:tabular-nums;font-size:.8
 .sem.atas{outline:3px solid var(--et)!important;outline-offset:0}.e.sela{box-shadow:0 -3px 0 var(--et)}
 .seret .tolak,.pilih .tolak{opacity:.4}#rak.atas{outline:3px solid var(--et)}.mk.aktif,.e.aktif{outline:2px solid #d0a23c}
 #kabar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#1d2b3e;color:#fff;padding:9px 16px;border-radius:10px;font-size:.9rem;max-width:90vw;box-shadow:0 6px 24px #0004;z-index:5}#kabar:empty{display:none}
-.cat{color:var(--muted);font-size:.84rem;margin:14px 0 20px;max-width:105ch}
 @media(max-width:1180px){#papan{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){.kerja{grid-template-columns:210px minmax(0,1fr)}#papan{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.wrap{width:calc(100% - 20px)}.kerja{grid-template-columns:minmax(0,1fr)}#rak{max-height:40vh;z-index:2}.bar>*,#lihat button{height:36px}.e button{width:32px;height:28px}}
-@media print{.bar,#lihat,#rak,.cat,#kabar,.e button,.k0{display:none!important}.kerja{display:block}#papan{grid-template-columns:repeat(4,minmax(0,1fr))}.sem{break-inside:avoid;box-shadow:none;border:1px solid var(--line)}body{background:#fff}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}@page{size:landscape;margin:10mm}}
+@media print{.bar,#lihat,#rak,#kabar,.e button,.k0{display:none!important}.kerja{display:block}#papan{grid-template-columns:repeat(4,minmax(0,1fr))}.sem{break-inside:avoid;box-shadow:none;border:1px solid var(--line)}body{background:#fff}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}@page{size:landscape;margin:10mm}}
 </style>
 </head>
 <body>
@@ -81,7 +80,6 @@ li .t{flex:1}li b{font-weight:600;font-variant-numeric:tabular-nums;font-size:.8
 <div id="daftar"></div></aside>
 <main id="papan"></main>
 </div>
-<p class="cat"><b>Rancangan, bukan jadwal resmi.</b> MK pilihan yang benar-benar dibuka mengikuti pengumuman program studi. Pilih peminatan untuk melihat sebaran bawaannya, lalu geser sesuai kebutuhan. Tarik MK pilihan ke semester tujuan, atau klik MK lalu klik semesternya. Tarik kembali ke daftar atau tekan × untuk mengeluarkan. “Smt” adalah semester asal di katalog. Total SKS menghitung MK wajib dan pilihan sebanyak slotnya. Susunan di tampilan tahun dan tampilan angkatan saling terhubung. Susunan tersimpan otomatis di peramban ini saja, jadi simpan ke Excel bila sudah pas.</p>
 </div>
 <div id="kabar" role="status"></div>
 <script>{
