@@ -1,2 +1,11 @@
 # publik
 Ini berisi file2 yang bisa diakses secara publik oleh siapapun
+
+Menu: <https://aryafilan.github.io/publik/>
+
+| Halaman | Alamat | Akses |
+| --- | --- | --- |
+| [Sebaran MK](sebaran-mk/README.md) | <https://aryafilan.github.io/publik/sebaran-mk/> | Umum |
+| [Perwalian](perwalian/README.md) | <https://aryafilan.github.io/publik/perwalian/> | Kode dosen |
+
+Untuk menambah halaman, buat satu folder berisi `index.html`, lalu tambahkan kartunya di `index.html` utama dan satu baris di tabel ini.

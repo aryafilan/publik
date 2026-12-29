@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Menu halaman publik Animathics Academy: sebaran mata kuliah dan perwalian.">
+<title>Animathics Academy</title>
+<style>
+:root{color-scheme:light;--ink:#1d2b3e;--muted:#5d6d82;--blue:#2f62a8;--paper:#f0f4f9;--card:#fff;--line:#dbe3ed;--teal:#0f766e;--teal2:#def3f0;--ungu:#4348b5;--ungu2:#e6e8fc;--bay:0 1px 2px #1d2b3e12,0 4px 14px #1d2b3e0d;--bay2:0 2px 4px #1d2b3e14,0 12px 28px #1d2b3e1f;font:15px/1.45 "Segoe UI",system-ui,-apple-system,sans-serif}
+:root[data-theme=dark]{color-scheme:dark;--ink:#e8ebf0;--muted:#a3adbb;--blue:#8db8ee;--paper:#14171c;--card:#1d2127;--line:#313843;--teal:#7fd8cd;--teal2:#173734;--ungu:#b9bdfa;--ungu2:#2a2d50;--bay:none;--bay2:0 0 0 1px #4a5464}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink)}
+:focus-visible{outline:2px solid #d0a23c;outline-offset:3px}
+.wrap{width:min(1080px,100% - 32px);margin:auto}
+header{display:flex;align-items:center;gap:10px;padding:14px 0}
+.logo{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#285a98;color:#fff;font-size:1.2rem;line-height:1}
+h1{font-size:1.12rem;letter-spacing:-.01em;margin:0;flex:1}
+#tema{font:inherit;font-size:.88rem;font-weight:600;color:inherit;height:34px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:var(--card);cursor:pointer}
+#tema:hover{border-color:var(--blue)}
+#menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr));gap:14px;padding:6px 0 28px}
+.k{display:grid;grid-template-columns:46px minmax(0,1fr) 18px;gap:4px 14px;align-items:center;padding:18px;border-radius:16px;background:var(--card);box-shadow:var(--bay);color:inherit;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.k:hover{transform:translateY(-2px);box-shadow:var(--bay2)}
+.i{display:grid;place-items:center;width:46px;height:46px;border-radius:13px;background:var(--b);color:var(--w)}
+.k h2{font-size:1.08rem;margin:0;letter-spacing:-.01em}.k small{color:var(--w);font-weight:600;font-size:.82rem}
+.k p{grid-column:1/-1;margin:8px 0 0;color:var(--muted);font-size:.93rem}
+.k>svg{color:var(--muted);transition:transform .15s}.k:hover>svg{transform:translateX(3px);color:var(--w)}
+svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><span class="logo" aria-hidden="true">∴</span><h1>Animathics Academy</h1><button id="tema" type="button">Mode gelap</button></header>
+<main id="menu">
+<!-- Untuk menambah halaman, salin satu blok <a class="k"> lalu ganti alamat, ikon, judul dan uraiannya. -->
+<a class="k" href="sebaran-mk/" style="--w:var(--teal);--b:var(--teal2)">
+<span class="i"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7.5" height="7" rx="1.5"/><rect x="13.5" y="4" width="7.5" height="7" rx="1.5"/><rect x="3" y="14" width="7.5" height="7" rx="1.5"/><path d="M17.2 14v7M13.7 17.5h7"/></svg></span>
+<span><h2>Sebaran MK</h2><small>Terbuka untuk umum</small></span>
+<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+<p>Mata kuliah tiap semester dan angkatan, sebaran tiap peminatan, serta penataan MK pilihan dengan tarik dan taruh.</p></a>
+<a class="k" href="perwalian/" style="--w:var(--ungu);--b:var(--ungu2)">
+<span class="i"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.4-3.8 3-6 6.500-6 1.400 0 2.700.4 3.700 1"/><rect x="14.500" y="15.500" width="7" height="5.500" rx="1.200"/><path d="M16 15.500V14a2 2 0 0 1 4 0v1.500"/></svg></span>
+<span><h2>Perwalian</h2><small>Perlu kode dosen</small></span>
+<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+<p>Dashboard perwalian akademik. Datanya terenkripsi dan hanya terbuka dengan kode akses.</p></a>
+</main>
+</div>
+<script>{
+const b=document.getElementById('tema'),r=document.documentElement,p=t=>{r.dataset.theme=t;b.textContent=t=='dark'?'Mode terang':'Mode gelap'};
+try{if(localStorage.getItem('sebaran-tema')=='dark')p('dark')}catch{}
+b.onclick=()=>{const t=r.dataset.theme=='dark'?'light':'dark';p(t);try{localStorage.setItem('sebaran-tema',t)}catch{}};
+}</script>
+</body>
+</html>
