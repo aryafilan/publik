@@ -7,5 +7,7 @@ Menu: <https://aryafilan.github.io/publik/>
 | --- | --- | --- |
 | [Sebaran MK](sebaran-mk/README.md) | <https://aryafilan.github.io/publik/sebaran-mk/> | Umum |
 | [Perwalian](perwalian/README.md) | <https://aryafilan.github.io/publik/perwalian/> | Kode dosen |
+| Ide Riset | <https://aryafilan.github.io/ide-riset/> | Umum (repo sendiri) |
+| Ide Riset S1 | <https://aryafilan.github.io/ide-riset-s1/> | Umum (repo sendiri) |
 
 Untuk menambah halaman, buat satu folder berisi `index.html`, lalu tambahkan kartunya di `index.html` utama dan satu baris di tabel ini.
