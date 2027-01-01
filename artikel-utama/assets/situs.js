@@ -29,6 +29,20 @@ function rumus(n) {
   if (typeof window.renderMathInElement === "function") window.renderMathInElement(n, {throwOnError: false,
     delimiters: [{left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}]});
 }
+/* Istilah asing dimiringkan saat ditampilkan; imbuhan seperti "-nya" tetap tegak. Istilah baru ditambahkan di sini. */
+const ISTILAH = ["European Journal of Operational Research", "polynomial approximation factor", "normalized range voting", "computer-assisted proof", "irrelevant alternatives", "min-max normalization", "vector normalization", "computer certificate", "rational certificate", "approximation factor", "Information Sciences", "global optimization", "phantom alternative", "randomized rounding", "relative closeness", "linear programming", "polynomial factor", "convex relaxation", "inapproximability", "additive scoring", "two-sided radius", "branch and bound", "robustness check", "one-sided radius", "strongly NP-hard", "possible winner", "polynomial time", "decision matrix", "bounded domain", "Sturm sequence", "inapproximable", "Closest String", "linear program", "rank reversal", "cover bidding", "approximation", "decoy radius", "running time", "winning gap", "upper bound", "lower bound", "open access", "robustness", "prior work", "relaxation", "constraint", "benchmark", "two-sided", "reduction", "heuristic", "Euclidean", "one-sided", "deadline", "hardness", "supplier", "instance", "appendix", "preprint", "NP-hard", "min-max", "setting", "dataset", "robust", "solver", "anchor", "review", "filler", "paper", "draft", "fuzzy", "crisp", "range", "decoy", "repo", "gap"];
+const POLA = new RegExp("(?<![\\p{L}\\p{N}-])(" + [...ISTILAH].sort((a, b) => b.length - a.length).join("|") + ")(?![\\p{L}\\p{N}])", "giu");
+function miring(n) {
+  const jalan = document.createTreeWalker(n, NodeFilter.SHOW_TEXT, {acceptNode: x => x.parentElement.closest("em, code, .katex, [lang=en]") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT});
+  const daftar = []; while (jalan.nextNode()) daftar.push(jalan.currentNode);
+  daftar.forEach(x => {
+    const bagian = x.data.split(POLA); if (bagian.length === 1) return;
+    const f = document.createDocumentFragment();
+    bagian.forEach((s, i) => { if (i % 2) { const e = el("em", s); e.lang = "en"; f.append(e); } else if (s) f.append(s); });
+    const induk = x.parentElement;
+    if (getComputedStyle(induk).display === "flex") { const s = el("span"); s.append(f); x.replaceWith(s); } else x.replaceWith(f);
+  });
+}
 function tanggal(t, pilihan) { return new Date(t.slice(0, 10) + "T12:00:00Z").toLocaleDateString("id-ID", {timeZone: "UTC", ...(pilihan || {day: "numeric", month: "long", year: "numeric"})}); }
 function kemajuan(a) { return a.langkah.filter(x => x.status === "selesai").length + " dari " + a.langkah.length + " langkah selesai"; }
 /* Pada halaman berkode, data berasal dari isi yang sudah dibuka dan perpindahan halaman memakai #nama-folder. */
@@ -55,7 +69,7 @@ async function halamanDaftar() {
     if (b.length) { const x = b[b.length - 1]; k.append(kaya("p", "Terbaru, " + tanggal(x.waktu) + ": " + x.temuan, "terbaru")); }
     wadah.append(k);
   });
-  rumus(wadah);
+  rumus(wadah); miring(wadah);
 }
 
 function butirLinimasa(b) {
@@ -117,11 +131,11 @@ async function halamanRiwayat(folder) {
       ol.append(butirLinimasa(b));
     });
     if (!tampil.length) garis.append(el("p", "Belum ada catatan.", "catatan"));
-    rumus(garis);
+    rumus(garis); miring(garis);
   }
   urut.addEventListener("click", () => { terbaru = !terbaru; gambar(); });
   isi.append(kepala, el("p", "Setiap catatan menggambarkan keadaan pada waktu itu dan dapat dikoreksi oleh catatan sesudahnya. Waktu dalam WIB. Nomor teorema pada catatan salinan mengikuti sumbernya.", "catatan"), saring, garis);
-  gambar(); [...isi.children].forEach(n => { if (n !== garis) rumus(n); });
+  gambar(); [...isi.children].forEach(n => { if (n !== garis) { rumus(n); miring(n); } });
 }
 
 /* Halaman berkode: kunci diturunkan dari kode dengan PBKDF2, isinya AES-256-GCM berisi gzip. */
