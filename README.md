@@ -9,7 +9,7 @@ Menu: <https://aryafilan.github.io/publik/>
 | [Perwalian](perwalian/README.md) | <https://aryafilan.github.io/publik/perwalian/> | Kode dosen |
 | Ide Riset | <https://aryafilan.github.io/ide-riset/> | Umum (repo sendiri) |
 | Ide Riset S1 | <https://aryafilan.github.io/ide-riset-s1/> | Umum (repo sendiri) |
-| Artikel Utama | <https://aryafilan.github.io/artikel-utama/> | Umum (repo sendiri) |
+| [Artikel Utama](artikel-utama/README.md) | <https://aryafilan.github.io/publik/artikel-utama/> | Kode |
 | Visualisasi Disertasi | <https://aryafilan.github.io/visualisasi-disertasi/> | Umum (repo sendiri) |
 | Riwayat Gagasan Disertasi | <https://aryafilan.github.io/visualisasi-disertasi/riwayat.html> | Umum (repo sendiri) |
 
