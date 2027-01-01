@@ -2,10 +2,12 @@
 /* Daftar artikel (akar) dan halaman riwayat (folder artikel). Datanya dari artikel.json dan riwayat.json.
    Teks dari data selalu di-escape; yang dikenali hanya `kode`, **tebal**, *miring*, tautan https, dan rumus $...$. */
 const AKAR = new URL("..", document.currentScript.src);
-const JENIS = {bukti: "Bukti", telaah: "Telaah", koreksi: "Koreksi", literatur: "Literatur", uji: "Uji", naskah: "Naskah", keputusan: "Keputusan"};
-const STATUS = {selesai: "selesai", berjalan: "sedang dikerjakan", menunggu: "menunggu persetujuan", belum: "belum dimulai"};
+const JENIS = {bukti: "Bukti", telaah: "Review", koreksi: "Koreksi", literatur: "Literatur", uji: "Uji", naskah: "Naskah", keputusan: "Keputusan"};
+const STATUS = {selesai: "selesai", berjalan: "sedang dikerjakan", menunggu: "perlu diputuskan", belum: "belum dimulai"};
 const isi = document.getElementById("isi");
 
+/* Nama yang tampil untuk label rincian; label pada data tidak berubah. */
+const LABEL = {Telaah: "Review", Pendahulu: "Prior work", Berikutnya: "Selanjutnya", Kurasi: "Seleksi", Keberatan: "Catatan kritis"};
 function el(tag, teks, kelas) {
   const n = document.createElement(tag);
   if (teks != null) n.textContent = teks;
@@ -65,7 +67,7 @@ function butirLinimasa(b) {
   d.append(kaya("h4", b.temuan), k, kaya("p", b.penjelasan));
   if (b.rincian.length) {
     const r = el("details", null, "rinci"), dl = el("dl"); let lalu = "";
-    b.rincian.forEach(x => { if (x.label !== lalu) dl.append(el("dt", x.label)); lalu = x.label; dl.append(kaya("dd", x.text)); });
+    b.rincian.forEach(x => { if (x.label !== lalu) dl.append(el("dt", LABEL[x.label] || x.label)); lalu = x.label; dl.append(kaya("dd", x.text)); });
     r.append(el("summary", "Rincian"), dl); d.append(r);
   }
   li.append(w, d); return li;
@@ -88,7 +90,7 @@ async function halamanRiwayat(folder) {
   isi.append(jalur, kaya("h1", a.judul), kaya("p", a.ringkas, "ringkas"), awam, papan);
   const tunggu = el("section", null, "tunggu"), dt = butirDaftar(a.menunggu.length ? a.menunggu : ["Tidak ada."]);
   if (a.menunggu.length < 2) dt.className = "tunggal";
-  tunggu.append(el("h2", "Menunggu keputusan pemilik"), dt); isi.append(tunggu);
+  tunggu.append(el("h2", "Yang perlu diputuskan"), dt); isi.append(tunggu);
   if (a.batasan.length || a.terbuka.length) {
     const l = el("details", null, "lipat"); l.append(el("summary", "Batasan, pertanyaan terbuka, dan sasaran jurnal"));
     [["Batasan", a.batasan], ["Belum terjawab", a.terbuka], ["Sasaran jurnal", a.sasaran]].forEach(([j, x]) => { if (x.length) l.append(el("h3", j), butirDaftar(x)); });
@@ -137,7 +139,7 @@ function arahkan() {
   else {
     document.title = "Artikel Utama | M. Nafie Jauhari";
     const w = el("div"); w.id = "daftar";
-    isi.replaceChildren(el("h1", "Artikel yang sedang dikerjakan"), el("p", "Setiap artikel mempunyai catatan perjalanan sendiri: bukti, telaah, kegagalan, dan keputusan.", "ringkas"), w);
+    isi.replaceChildren(el("h1", "Artikel yang sedang dikerjakan"), el("p", "Setiap artikel mempunyai catatan perjalanan sendiri: bukti, review, kegagalan, dan keputusan.", "ringkas"), w);
     halamanDaftar();
   }
   scrollTo(0, 0);
